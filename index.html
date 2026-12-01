@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,177 +7,967 @@
 <title>Brands Plus | براندز بلس</title>
 <meta name="description" content="براندز بلس: هدوم وشنط وأحذية ماركات بأسعار أوتلت">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Montserrat:wght@900&display=swap">
+
 <style>
-:root{--or:#ff5a1f;--ye:#fff21a;--bg:#fff8f3;--sf:#fff;--ink:#231510;--mu:#7a5f55;--ln:#f1d9cc}
-@media (prefers-color-scheme:dark){:root{--bg:#1c110c;--sf:#2a1a13;--ink:#fff3ec;--mu:#c9aa9c;--ln:#4a3226}}
+:root{
+--or:#ff5a1f;
+--ye:#fff21a;
+--bg:#fff8f3;
+--sf:#fff;
+--ink:#231510;
+--mu:#7a5f55;
+--ln:#f1d9cc
+}
+
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#1c110c;
+--sf:#2a1a13;
+--ink:#fff3ec;
+--mu:#c9aa9c;
+--ln:#4a3226
+}
+}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7}
-:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.top{background:var(--or);color:#fff;position:sticky;top:0;z-index:5}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px;gap:10px}
-.logo{font-family:'Montserrat',Arial,sans-serif;font-weight:900;line-height:1;direction:ltr;font-size:1.2rem}
-.logo b{color:var(--ye);display:block}
-.top button{color:#fff;font:inherit;font-weight:700;background:none;border:2px solid #fff;border-radius:999px;padding:5px 16px;cursor:pointer}
-.hero{background:var(--or) repeating-linear-gradient(115deg,transparent 0 38px,rgba(255,255,255,.12) 38px 40px);color:#fff;padding:40px 0 48px}
-.hero h1{font-size:clamp(2.2rem,8vw,4.6rem);line-height:1.05;margin:0 0 10px;font-weight:900}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:'Cairo',Tahoma,Arial,sans-serif;
+line-height:1.7
+}
+
+:focus-visible{
+outline:3px solid var(--ye);
+outline-offset:2px
+}
+
+.wrap{
+max-width:1080px;
+margin:0 auto;
+padding:0 18px
+}
+
+.top{
+background:var(--or);
+color:#fff;
+position:sticky;
+top:0;
+z-index:5
+}
+
+.top .wrap{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding-top:10px;
+padding-bottom:10px;
+gap:10px
+}
+
+.logo{
+font-family:'Montserrat',Arial,sans-serif;
+font-weight:900;
+line-height:1;
+direction:ltr;
+font-size:1.2rem
+}
+
+.logo b{
+color:var(--ye);
+display:block
+}
+
+.top button{
+color:#fff;
+font:inherit;
+font-weight:700;
+background:none;
+border:2px solid #fff;
+border-radius:999px;
+padding:5px 16px;
+cursor:pointer
+}
+
+.hero{
+background:var(--or) repeating-linear-gradient(
+115deg,
+transparent 0 38px,
+rgba(255,255,255,.12) 38px 40px
+);
+color:#fff;
+padding:40px 0 48px
+}
+
+.hero h1{
+font-size:clamp(2.2rem,8vw,4.6rem);
+line-height:1.05;
+margin:0 0 10px;
+font-weight:900
+}
+
 .hero h1 span{color:var(--ye)}
 .hero p{margin:0 0 18px;font-size:1.1rem}
-.search{display:flex;max-width:520px;background:#fff;border-radius:999px;overflow:hidden}
-.search input{flex:1;border:0;padding:12px 20px;font:inherit;color:#231510;background:#fff;min-width:0}
-.search button{border:0;background:var(--ye);color:#231510;font:inherit;font-weight:900;padding:0 22px;cursor:pointer}
+
+.search{
+display:flex;
+max-width:520px;
+background:#fff;
+border-radius:999px;
+overflow:hidden
+}
+
+.search input{
+flex:1;
+border:0;
+padding:12px 20px;
+font:inherit;
+color:#231510;
+background:#fff;
+min-width:0
+}
+
+.search button{
+border:0;
+background:var(--ye);
+color:#231510;
+font:inherit;
+font-weight:900;
+padding:0 22px;
+cursor:pointer
+}
+
 section{padding:34px 0}
-h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 16px;font-weight:900}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chip{border:2px solid var(--or);background:none;color:var(--ink);font:inherit;font-weight:700;border-radius:999px;padding:3px 16px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--or);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden;cursor:pointer;text-align:start;padding:0;font:inherit;color:inherit;display:block;width:100%}
+
+h2{
+font-size:clamp(1.5rem,4vw,2.1rem);
+margin:0 0 16px;
+font-weight:900
+}
+
+.filters{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:16px
+}
+
+.chip{
+border:2px solid var(--or);
+background:none;
+color:var(--ink);
+font:inherit;
+font-weight:700;
+border-radius:999px;
+padding:3px 16px;
+cursor:pointer
+}
+
+.chip[aria-pressed="true"]{
+background:var(--or);
+color:#fff
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:14px
+}
+
+.card{
+background:var(--sf);
+border:1px solid var(--ln);
+border-radius:14px;
+overflow:hidden;
+cursor:pointer;
+text-align:start;
+padding:0;
+font:inherit;
+color:inherit;
+display:block;
+width:100%
+}
+
 .card:hover{border-color:var(--or)}
-.ph{aspect-ratio:1/1;background:var(--ln);position:relative;display:flex;align-items:center;justify-content:center;color:var(--mu)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.off{position:absolute;top:8px;inset-inline-start:8px;background:var(--ye);color:#231510;font-weight:900;padding:0 10px;border-radius:6px;z-index:1}
+
+.ph{
+aspect-ratio:1/1;
+background:var(--ln);
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--mu)
+}
+
+.ph img{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+.off{
+position:absolute;
+top:8px;
+inset-inline-start:8px;
+background:var(--ye);
+color:#231510;
+font-weight:900;
+padding:0 10px;
+border-radius:6px;
+z-index:1
+}
+
 .cb{padding:10px 14px 14px}
 .br{color:var(--mu);font-size:.85rem}
 .cb h3{margin:0;font-size:1rem}
-.pr{font-weight:900;font-size:1.1rem;color:var(--or);margin-top:4px}
-.pr s{color:var(--mu);font-weight:400;font-size:.85rem;margin-inline-start:8px}
-.empty{color:var(--mu);padding:28px;border:2px dashed var(--ln);border-radius:14px;text-align:center}
-.btn{display:inline-block;background:var(--or);color:#fff;font:inherit;font-weight:900;border:0;border-radius:999px;padding:11px 24px;cursor:pointer;text-decoration:none}
-dialog{border:0;border-radius:18px;padding:0;max-width:600px;width:calc(100% - 28px);background:var(--sf);color:var(--ink)}
+
+.pr{
+font-weight:900;
+font-size:1.1rem;
+color:var(--or);
+margin-top:4px
+}
+
+.pr s{
+color:var(--mu);
+font-weight:400;
+font-size:.85rem;
+margin-inline-start:8px
+}
+
+.empty{
+color:var(--mu);
+padding:28px;
+border:2px dashed var(--ln);
+border-radius:14px;
+text-align:center
+}
+
+.btn{
+display:inline-block;
+background:var(--or);
+color:#fff;
+font:inherit;
+font-weight:900;
+border:0;
+border-radius:999px;
+padding:11px 24px;
+cursor:pointer;
+text-decoration:none
+}
+
+dialog{
+border:0;
+border-radius:18px;
+padding:0;
+max-width:600px;
+width:calc(100% - 28px);
+background:var(--sf);
+color:var(--ink)
+}
+
 dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog img.big{width:100%;max-height:320px;object-fit:cover;display:block;background:var(--ln)}
-.mt{padding:20px;position:relative}
-.mt h3{margin:0 0 4px;font-size:1.4rem}
-.mt p{white-space:pre-wrap;margin:8px 0}
-.x{position:absolute;top:10px;inset-inline-end:10px;background:var(--ink);color:var(--bg);border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;z-index:2}
-.ci{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}
-.ci button{background:none;border:2px solid var(--or);color:var(--or);border-radius:8px;cursor:pointer;font:inherit;font-weight:800;width:30px}
-label{display:grid;gap:3px;font-weight:700;font-size:.9rem;margin-top:8px}
-input.f{font:inherit;padding:9px 12px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-.note{background:var(--ye);color:#231510;border-radius:12px;padding:10px 14px;font-weight:700;margin:12px 0}
-.contact{background:var(--sf);border:3px solid var(--or);border-radius:16px;padding:20px}
-footer{background:var(--or);color:#fff;text-align:center;padding:20px 0;font-weight:600}
+
+/* معرض الصور - حتى 7 صور */
+
+.gallery{
+display:grid;
+grid-template-columns:1fr;
+gap:10px;
+padding:10px
+}
+
+.gallery img{
+width:100%;
+max-height:400px;
+object-fit:contain;
+display:block;
+background:var(--ln);
+border-radius:12px
+}
+
+.mt{
+padding:20px;
+position:relative
+}
+
+.mt h3{
+margin:0 0 4px;
+font-size:1.4rem
+}
+
+.mt p{
+white-space:pre-wrap;
+margin:8px 0
+}
+
+.x{
+position:absolute;
+top:10px;
+inset-inline-end:10px;
+background:var(--ink);
+color:var(--bg);
+border:0;
+border-radius:50%;
+width:34px;
+height:34px;
+cursor:pointer;
+z-index:2
+}
+
+.ci{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:8px 0;
+border-bottom:1px solid var(--ln)
+}
+
+.ci button{
+background:none;
+border:2px solid var(--or);
+color:var(--or);
+border-radius:8px;
+cursor:pointer;
+font:inherit;
+font-weight:800;
+width:30px
+}
+
+label{
+display:grid;
+gap:3px;
+font-weight:700;
+font-size:.9rem;
+margin-top:8px
+}
+
+input.f{
+font:inherit;
+padding:9px 12px;
+border:2px solid var(--ln);
+border-radius:10px;
+background:var(--bg);
+color:var(--ink);
+width:100%
+}
+
+.note{
+background:var(--ye);
+color:#231510;
+border-radius:12px;
+padding:10px 14px;
+font-weight:700;
+margin:12px 0
+}
+
+.contact{
+background:var(--sf);
+border:3px solid var(--or);
+border-radius:16px;
+padding:20px
+}
+
+footer{
+background:var(--or);
+color:#fff;
+text-align:center;
+padding:20px 0;
+font-weight:600
+}
+
 .hide{display:none!important}
 </style>
 </head>
+
 <body>
-<header class="top"><div class="wrap">
-  <div class="logo"><b>BRANDS</b>PLUS</div>
-  <button id="cbtn" type="button">السلة (<span id="cn">0</span>)</button>
-</div></header>
+
+<header class="top">
+<div class="wrap">
+<div class="logo"><b>BRANDS</b>PLUS</div>
+<button id="cbtn" type="button">
+السلة (<span id="cn">0</span>)
+</button>
+</div>
+</header>
 
 <main>
-<div class="hero"><div class="wrap">
-  <h1>ماركات أصلية<br><span>بأسعار أوتلت</span></h1>
-  <p>هدوم وشنط وأحذية. دوّر على اللي عايزه:</p>
-  <form class="search" id="sf" role="search">
-    <input id="q" type="search" placeholder="ابحث عن منتج أو ماركة..." aria-label="بحث">
-    <button type="submit">بحث</button>
-  </form>
-</div></div>
+
+<div class="hero">
+<div class="wrap">
+<h1>ماركات أصلية<br><span>بأسعار أوتلت</span></h1>
+<p>هدوم وشنط وأحذية. دوّر على اللي عايزه:</p>
+
+<form class="search" id="sf" role="search">
+<input id="q" type="search" placeholder="ابحث عن منتج أو ماركة..." aria-label="بحث">
+<button type="submit">بحث</button>
+</form>
+
+</div>
+</div>
 
 <div class="wrap">
-  <section id="products">
-    <h2 id="ptitle">المنتجات</h2>
-    <div class="filters" id="filters"></div>
-    <div class="grid" id="grid"></div>
-  </section>
-  <section id="contact">
-    <div class="contact"><h2>تواصل معنا</h2>
-      <p>واتساب وتليفون: <a href="https://wa.me/201014562028" target="_blank" rel="noopener" dir="ltr" style="color:var(--or);font-weight:800">+20 10 14562028</a></p>
-    </div>
-  </section>
+
+<section id="products">
+<h2 id="ptitle">المنتجات</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<h2>تواصل معنا</h2>
+<p>
+واتساب وتليفون:
+<a href="https://wa.me/201014562028"
+target="_blank" rel="noopener" dir="ltr"
+style="color:var(--or);font-weight:800">
++20 10 14562028
+</a>
+</p>
+</div>
+</section>
+
 </div>
 </main>
 
-<dialog id="dlg"><button class="x" id="dx" type="button" aria-label="إغلاق">✕</button>
-  <img class="big hide" id="di" alt="">
-  <div class="mt"><div class="br" id="db"></div><h3 id="dn"></h3><div class="pr" id="dp"></div><p id="dd"></p>
-  <button class="btn" id="dadd" type="button">أضف للسلة</button></div>
+<!-- نافذة تفاصيل المنتج -->
+
+<dialog id="dlg">
+
+<button class="x" id="dx" type="button" aria-label="إغلاق">✕</button>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="mt">
+<div class="br" id="db"></div>
+<h3 id="dn"></h3>
+<div class="pr" id="dp"></div>
+<p id="dd"></p>
+
+<button class="btn" id="dadd" type="button">
+أضف للسلة
+</button>
+</div>
+
 </dialog>
 
-<dialog id="cdlg"><div class="mt"><button class="x" id="cx" type="button" aria-label="إغلاق">✕</button>
-  <h3>سلة المشتريات</h3><div id="citems"></div><div class="pr" id="ctot"></div>
-  <div class="note">مهم: أي أوردر، خد سكرين شوت للسلة بعد ما تجمع فيها كل منتجاتك وابعته على واتساب مع الطلب.</div>
-  <label>اسمك<input class="f" id="cname" maxlength="40"></label>
-  <label>العنوان<input class="f" id="caddr" maxlength="120"></label>
-  <p><a class="btn" id="cwa" href="#" target="_blank" rel="noopener" style="background:#25d366;color:#04230f">ابعت الطلب على واتساب</a></p>
-</div></dialog>
+<!-- سلة المشتريات -->
 
-<footer>© Brands Plus. جميع الحقوق محفوظة.</footer>
+<dialog id="cdlg">
+
+<div class="mt">
+
+<button class="x" id="cx" type="button" aria-label="إغلاق">✕</button>
+
+<h3>سلة المشتريات</h3>
+
+<div id="citems"></div>
+<div class="pr" id="ctot"></div>
+
+<div class="note">
+مهم: أي أوردر، خد سكرين شوت للسلة بعد ما تجمع فيها كل منتجاتك وابعته على واتساب مع الطلب.
+</div>
+
+<label>
+اسمك
+<input class="f" id="cname" maxlength="40">
+</label>
+
+<label>
+العنوان
+<input class="f" id="caddr" maxlength="120">
+</label>
+
+<p>
+<a class="btn" id="cwa" href="#" target="_blank" rel="noopener"
+style="background:#25d366;color:#04230f">
+ابعت الطلب على واتساب
+</a>
+</p>
+
+</div>
+</dialog>
+
+<footer>
+© Brands Plus. جميع الحقوق محفوظة.
+</footer>
 
 <script>
+
 var PHONE='201014562028';
+
 var products=[],cat='الكل',term='',cart=[];
-var $=function(i){return document.getElementById(i)};
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function money(n){return Number(n).toLocaleString('ar-EG')+' ج.م'}
-function norm(s){return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim()}
+
+var $=function(i){
+return document.getElementById(i)
+};
+
+function el(t,c,x){
+var e=document.createElement(t);
+if(c)e.className=c;
+if(x!=null)e.textContent=x;
+return e
+}
+
+function money(n){
+return Number(n).toLocaleString('ar-EG')+' ج.م'
+}
+
+function norm(s){
+return String(s||'')
+.toLowerCase()
+.replace(/[\u064B-\u0652\u0640]/g,'')
+.replace(/[أإآ]/g,'ا')
+.replace(/ة/g,'ه')
+.replace(/ى/g,'ي')
+.trim()
+}
+
 function matches(p){
-  var h=norm([p.name,p.brand,p.category,p.desc].join(' '));
-  return norm(term).split(/\s+/).filter(Boolean).every(function(w){return h.indexOf(w)>-1});
+
+var h=norm([
+p.name,
+p.brand,
+p.category,
+p.desc
+].join(' '));
+
+return norm(term)
+.split(/\s+/)
+.filter(Boolean)
+.every(function(w){
+return h.indexOf(w)>-1
+});
+
 }
+
+/* عرض المنتجات والتصنيفات */
+
 function render(){
-  var f=$('filters');f.textContent='';
-  ['الكل','هدوم','شنط','أحذية','جاكيت'].forEach(function(c){var b=el('button','chip',c);b.type='button';b.setAttribute('aria-pressed',c===cat);b.onclick=function(){cat=c;render()};f.appendChild(b)});
-  var list=products.filter(function(p){return (cat==='الكل'||p.category===cat)&&matches(p)});
-  $('ptitle').textContent=term?'نتائج البحث عن «'+term+'» ('+list.length+')':'المنتجات';
-  var g=$('grid');g.textContent='';
-  if(!list.length){
-    g.className='';
-    var e=el('div','empty',term?'مفيش منتج مطابق للبحث. اسألنا على واتساب ممكن يكون متوفر.':'المنتجات هتظهر هنا قريب.');
-    if(term){e.appendChild(document.createElement('br'));var a=el('a','btn','اسأل على واتساب');a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('عايز أسأل عن: '+term);a.style.marginTop='10px';e.appendChild(a)}
-    g.appendChild(e);return;
-  }
-  g.className='grid';
-  list.forEach(function(p){
-    var c=el('button','card');c.type='button';
-    var ph=el('div','ph');ph.appendChild(el('span','','Brands Plus'));
-    if(p.img){var im=document.createElement('img');im.src=p.img;im.alt=p.name;im.loading='lazy';im.onerror=function(){im.remove()};ph.appendChild(im)}
-    if(p.oldPrice>p.price)ph.appendChild(el('span','off','-'+Math.round((1-p.price/p.oldPrice)*100)+'%'));
-    var b=el('div','cb');b.appendChild(el('div','br',p.brand||''));b.appendChild(el('h3','',p.name));
-    var pr=el('div','pr',money(p.price));if(p.oldPrice>p.price)pr.appendChild(el('s','',money(p.oldPrice)));
-    b.appendChild(pr);c.appendChild(ph);c.appendChild(b);c.onclick=function(){openP(p)};g.appendChild(c);
-  });
+
+var f=$('filters');
+f.textContent='';
+
+['الكل','هدوم','شنط','أحذية','جاكيت'].forEach(function(c){
+
+var b=el('button','chip',c);
+
+b.type='button';
+
+b.setAttribute('aria-pressed',c===cat);
+
+b.onclick=function(){
+cat=c;
+render()
+};
+
+f.appendChild(b);
+
+});
+
+var list=products.filter(function(p){
+
+return (cat==='الكل'||p.category===cat)&&matches(p);
+
+});
+
+$('ptitle').textContent=term
+?'نتائج البحث عن «'+term+'» ('+list.length+')'
+:'المنتجات';
+
+var g=$('grid');
+g.textContent='';
+
+if(!list.length){
+
+g.className='';
+
+var e=el(
+'div',
+'empty',
+term
+?'مفيش منتج مطابق للبحث. اسألنا على واتساب ممكن يكون متوفر.'
+:'المنتجات هتظهر هنا قريب.'
+);
+
+if(term){
+
+e.appendChild(document.createElement('br'));
+
+var a=el('a','btn','اسأل على واتساب');
+
+a.target='_blank';
+a.rel='noopener';
+
+a.href='https://wa.me/'+PHONE+'?text='+
+encodeURIComponent('عايز أسأل عن: '+term);
+
+a.style.marginTop='10px';
+
+e.appendChild(a);
+
 }
+
+g.appendChild(e);
+
+return;
+
+}
+
+g.className='grid';
+
+list.forEach(function(p){
+
+var c=el('button','card');
+
+c.type='button';
+
+var ph=el('div','ph');
+
+ph.appendChild(el('span','','Brands Plus'));
+
+if(p.img){
+
+var im=document.createElement('img');
+
+im.src=p.img;
+im.alt=p.name;
+im.loading='lazy';
+
+im.onerror=function(){
+im.remove()
+};
+
+ph.appendChild(im);
+
+}
+
+if(p.oldPrice>p.price){
+
+ph.appendChild(el(
+'span',
+'off',
+'-'+Math.round((1-p.price/p.oldPrice)*100)+'%'
+));
+
+}
+
+var b=el('div','cb');
+
+b.appendChild(el('div','br',p.brand||''));
+b.appendChild(el('h3','',p.name));
+
+var pr=el('div','pr',money(p.price));
+
+if(p.oldPrice>p.price){
+pr.appendChild(el('s','',money(p.oldPrice)));
+}
+
+b.appendChild(pr);
+
+c.appendChild(ph);
+c.appendChild(b);
+
+c.onclick=function(){
+openP(p)
+};
+
+g.appendChild(c);
+
+});
+
+}
+
+/* تفاصيل المنتج ومعرض الصور */
+
 function openP(p){
-  var i=$('di');if(p.img){i.src=p.img;i.alt=p.name;i.classList.remove('hide');i.onerror=function(){i.classList.add('hide')}}else i.classList.add('hide');
-  $('db').textContent=p.brand||'';$('dn').textContent=p.name;
-  var d=$('dp');d.textContent=money(p.price);if(p.oldPrice>p.price)d.appendChild(el('s','',money(p.oldPrice)));
-  $('dd').textContent=p.desc||'';
-  $('dadd').onclick=function(){addCart(p);$('dlg').close()};
-  $('dlg').showModal();
+
+var gallery=$('gallery');
+
+gallery.textContent='';
+
+/* دعم الصور من images أو img و img2 حتى img7 */
+
+var photos=Array.isArray(p.images)
+?p.images
+:[p.img,p.img2,p.img3,p.img4,p.img5,p.img6,p.img7];
+
+/* الحد الأقصى 7 صور */
+
+photos=photos
+.filter(function(src){
+return typeof src==='string'&&src.trim()!=='';
+})
+.slice(0,7);
+
+/* عرض الصور */
+
+photos.forEach(function(src,index){
+
+var im=document.createElement('img');
+
+im.src=src;
+
+im.alt=p.name+' - صورة '+(index+1);
+
+im.loading=index===0?'eager':'lazy';
+
+im.onerror=function(){
+im.remove();
+};
+
+gallery.appendChild(im);
+
+});
+
+$('db').textContent=p.brand||'';
+$('dn').textContent=p.name;
+
+var d=$('dp');
+
+d.textContent=money(p.price);
+
+if(p.oldPrice>p.price){
+d.appendChild(el('s','',money(p.oldPrice)));
 }
-function saveCart(){try{localStorage.setItem('bp_cart',JSON.stringify(cart))}catch(e){}renderCart()}
-function addCart(p){var i=cart.find(function(c){return c.id===p.id});if(i)i.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});saveCart();$('cdlg').showModal()}
+
+$('dd').textContent=p.desc||'';
+
+$('dadd').onclick=function(){
+
+addCart(p);
+
+$('dlg').close();
+
+};
+
+$('dlg').showModal();
+
+}
+
+/* حفظ السلة */
+
+function saveCart(){
+
+try{
+localStorage.setItem('bp_cart',JSON.stringify(cart))
+}catch(e){}
+
+renderCart();
+
+}
+
+function addCart(p){
+
+var i=cart.find(function(c){
+return c.id===p.id
+});
+
+if(i){
+i.qty++;
+}else{
+
+cart.push({
+id:p.id,
+name:p.name,
+price:p.price,
+qty:1
+});
+
+}
+
+saveCart();
+
+$('cdlg').showModal();
+
+}
+
+/* رابط واتساب */
+
 function waLink(){
-  var t=cart.reduce(function(a,c){return a+c.price*c.qty},0);
-  var m='طلب جديد من Brands Plus:\n'+cart.map(function(c){return '- '+c.name+' × '+c.qty+' = '+c.price*c.qty+' ج.م'}).join('\n')+'\nالإجمالي: '+t+' ج.م\nالاسم: '+$('cname').value+'\nالعنوان: '+$('caddr').value+'\n(هبعت سكرين شوت للسلة)';
-  return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m);
+
+var t=cart.reduce(function(a,c){
+return a+c.price*c.qty
+},0);
+
+var m='طلب جديد من Brands Plus:\n'+
+
+cart.map(function(c){
+return '- '+c.name+' × '+c.qty+' = '+c.price*c.qty+' ج.م'
+}).join('\n')+
+
+'\nالإجمالي: '+t+' ج.م'+
+'\nالاسم: '+$('cname').value+
+'\nالعنوان: '+$('caddr').value+
+'\n(هبعت سكرين شوت للسلة)';
+
+return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m);
+
 }
+
+/* تحديث السلة */
+
 function renderCart(){
-  $('cn').textContent=cart.reduce(function(a,c){return a+c.qty},0);
-  var w=$('citems');w.textContent='';
-  if(!cart.length)w.appendChild(el('div','empty','السلة فاضية.'));
-  cart.forEach(function(c,idx){
-    var r=el('div','ci');r.appendChild(el('span','',c.name+' × '+c.qty));r.appendChild(el('span','',money(c.price*c.qty)));
-    var b=el('button','','−');b.type='button';b.setAttribute('aria-label','إزالة');
-    b.onclick=function(){c.qty--;if(c.qty<1)cart.splice(idx,1);saveCart()};r.appendChild(b);w.appendChild(r);
-  });
-  $('ctot').textContent='الإجمالي: '+money(cart.reduce(function(a,c){return a+c.price*c.qty},0));
-  $('cwa').classList.toggle('hide',!cart.length);$('cwa').href=waLink();
+
+$('cn').textContent=cart.reduce(function(a,c){
+return a+c.qty
+},0);
+
+var w=$('citems');
+
+w.textContent='';
+
+if(!cart.length){
+w.appendChild(el('div','empty','السلة فاضية.'));
 }
-$('dx').onclick=function(){$('dlg').close()};
-$('cx').onclick=function(){$('cdlg').close()};
-$('cbtn').onclick=function(){renderCart();$('cdlg').showModal()};
-$('cname').oninput=$('caddr').oninput=function(){$('cwa').href=waLink()};
-$('q').oninput=function(){term=this.value;render()};
-$('sf').onsubmit=function(e){e.preventDefault();term=$('q').value;render();$('products').scrollIntoView()};
-try{cart=JSON.parse(localStorage.getItem('bp_cart')||'[]')}catch(e){cart=[]}
-render();renderCart();
-fetch('products.json').then(function(r){return r.json()}).then(function(d){products=d;render()}).catch(function(){render()});
+
+cart.forEach(function(c,idx){
+
+var r=el('div','ci');
+
+r.appendChild(el('span','',c.name+' × '+c.qty));
+
+r.appendChild(el('span','',money(c.price*c.qty)));
+
+var b=el('button','','−');
+
+b.type='button';
+
+b.setAttribute('aria-label','إزالة');
+
+b.onclick=function(){
+
+c.qty--;
+
+if(c.qty<1){
+cart.splice(idx,1);
+}
+
+saveCart();
+
+};
+
+r.appendChild(b);
+
+w.appendChild(r);
+
+});
+
+$('ctot').textContent='الإجمالي: '+money(
+cart.reduce(function(a,c){
+return a+c.price*c.qty
+},0)
+);
+
+$('cwa').classList.toggle('hide',!cart.length);
+
+$('cwa').href=waLink();
+
+}
+
+/* أزرار التحكم */
+
+$('dx').onclick=function(){
+$('dlg').close()
+};
+
+$('cx').onclick=function(){
+$('cdlg').close()
+};
+
+$('cbtn').onclick=function(){
+
+renderCart();
+
+$('cdlg').showModal();
+
+};
+
+$('cname').oninput=$('caddr').oninput=function(){
+
+$('cwa').href=waLink();
+
+};
+
+$('q').oninput=function(){
+
+term=this.value;
+
+render();
+
+};
+
+$('sf').onsubmit=function(e){
+
+e.preventDefault();
+
+term=$('q').value;
+
+render();
+
+$('products').scrollIntoView();
+
+};
+
+/* تحميل السلة والمنتجات */
+
+try{
+
+cart=JSON.parse(localStorage.getItem('bp_cart')||'[]');
+
+if(!Array.isArray(cart)){
+cart=[];
+}
+
+}catch(e){
+
+cart=[];
+
+}
+
+render();
+
+renderCart();
+
+fetch('products.json')
+.then(function(r){
+
+if(!r.ok){
+throw new Error('Products file not found');
+}
+
+return r.json();
+
+})
+.then(function(d){
+
+if(!Array.isArray(d)){
+throw new Error('Invalid products format');
+}
+
+products=d;
+
+render();
+
+})
+.catch(function(){
+
+products=[];
+
+render();
+
+});
+
 </script>
+
 </body>
 </html>
+
