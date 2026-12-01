@@ -120,7 +120,7 @@ function matches(p){
 }
 function render(){
   var f=$('filters');f.textContent='';
-  ['الكل','هدوم','شنط','أحذية'].forEach(function(c){var b=el('button','chip',c);b.type='button';b.setAttribute('aria-pressed',c===cat);b.onclick=function(){cat=c;render()};f.appendChild(b)});
+  ['الكل','هدوم','شنط','أحذية','جاكيت'].forEach(function(c){var b=el('button','chip',c);b.type='button';b.setAttribute('aria-pressed',c===cat);b.onclick=function(){cat=c;render()};f.appendChild(b)});
   var list=products.filter(function(p){return (cat==='الكل'||p.category===cat)&&matches(p)});
   $('ptitle').textContent=term?'نتائج البحث عن «'+term+'» ('+list.length+')':'المنتجات';
   var g=$('grid');g.textContent='';
