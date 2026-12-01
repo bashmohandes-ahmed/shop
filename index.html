@@ -11,14 +11,14 @@
 
 <style>
 :root{
-  --bg:#f6f6f6;--surface:#fff;--text:#171717;--muted:#777;
-  --line:#e9e9e9;--primary:#111;--accent:#d6a64f;
-  --danger:#d93025;--shadow:0 8px 30px #0000000c;
+--bg:#f6f6f6;--surface:#fff;--text:#171717;--muted:#777;
+--line:#e9e9e9;--primary:#111;--accent:#d6a64f;
+--danger:#d93025;--shadow:0 8px 30px #0000000c;
 }
 body.dark{
-  --bg:#111;--surface:#1d1d1d;--text:#f5f5f5;--muted:#aaa;
-  --line:#333;--primary:#f5f5f5;--accent:#e0b45d;
-  --shadow:0 8px 30px #00000035;
+--bg:#111;--surface:#1d1d1d;--text:#f5f5f5;--muted:#aaa;
+--line:#333;--primary:#f5f5f5;--accent:#e0b45d;
+--shadow:0 8px 30px #00000035;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);transition:.2s}
@@ -36,8 +36,6 @@ header{background:var(--surface);border-bottom:1px solid var(--line);position:st
 .hero p{color:#ddd;margin:0}
 .search-row{display:flex;gap:10px;margin:22px 0}
 .search-row input{flex:1;min-width:0}
-input,textarea,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .categories{display:flex;gap:9px;overflow-x:auto;padding:5px 0 15px}
 .category{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 17px;border-radius:30px;font-size:13px}
 .category.active{background:var(--text);color:var(--bg)}
@@ -95,222 +93,194 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
 .order-card{border:1px solid var(--line);border-radius:10px;padding:13px;margin-bottom:12px}
 .order-card p{margin:5px 0;font-size:13px}
 .hidden{display:none!important}
+.size-options{display:flex;gap:8px;flex-wrap:wrap}
+.size-choice{display:flex!important;align-items:center;gap:5px;border:1px solid var(--line);padding:7px 12px;border-radius:8px;cursor:pointer}
+.size-choice input{width:auto;margin:0}
+.size-select{margin:8px 0}
 @media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
- .topbar{padding:11px 12px}.logo{font-size:19px}.icon-btn{padding:8px;font-size:11px}
- .container{padding:15px 12px}.hero{padding:28px 20px}.hero h1{font-size:26px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product-img{height:190px}.product-info{padding:10px}
- .product-name{font-size:13px}.price{font-size:15px}
- .search-row{gap:6px}
+.topbar{padding:11px 12px}.logo{font-size:19px}.icon-btn{padding:8px;font-size:11px}
+.container{padding:15px 12px}.hero{padding:28px 20px}.hero h1{font-size:26px}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-img{height:190px}.product-info{padding:10px}
+.product-name{font-size:13px}.price{font-size:15px}
+.search-row{gap:6px}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="topbar">
-    <div class="logo">BRANDS <span>PLUS</span></div>
-    <div class="actions">
-      <button class="icon-btn" id="langBtn">English</button>
-      <button class="icon-btn" id="themeBtn">☾</button>
-      <button class="icon-btn" id="loginBtn">حسابي</button>
-      <button class="icon-btn hidden" id="customerAccountBtn">حسابي</button>
-      <button class="icon-btn hidden" id="adminBtn">لوحة التاجر</button>
-      <button class="icon-btn" id="cartBtn">السلة (<span id="cartCount">0</span>)</button>
-    </div>
-  </div>
+<div class="topbar">
+<div class="logo">BRANDS <span>PLUS</span></div>
+<div class="actions">
+<button class="icon-btn" id="langBtn">English</button>
+<button class="icon-btn" id="themeBtn">☾</button>
+<button class="icon-btn" id="loginBtn">حسابي</button>
+<button class="icon-btn hidden" id="customerAccountBtn">حسابي</button>
+<button class="icon-btn hidden" id="adminBtn">لوحة التاجر</button>
+<button class="icon-btn" id="cartBtn">السلة (<span id="cartCount">0</span>)</button>
+</div>
+</div>
 </header>
 
 <main class="container">
-  <section class="hero">
-    <h1 id="heroTitle">اكتشف البراندات بأسعار الأوتلت</h1>
-    <p id="heroText">اختار ستايلك المفضل بأفضل الأسعار</p>
-  </section>
-
-  <div class="search-row">
-    <input id="searchInput" placeholder="ابحث عن منتج أو ماركة...">
-    <button class="btn gold" id="searchBtn">بحث</button>
-  </div>
-
-  <div class="categories" id="categories"></div>
-
-  <div class="section-title">
-    <h2 id="productsHeading">أحدث المنتجات</h2>
-    <span class="status" id="productCount"></span>
-  </div>
-
-  <div class="products" id="productsGrid">
-    <div class="empty">جاري تحميل المنتجات...</div>
-  </div>
+<section class="hero">
+<h1 id="heroTitle">اكتشف البراندات بأسعار الأوتلت</h1>
+<p id="heroText">اختار ستايلك المفضل بأفضل الأسعار</p>
+</section>
+<div class="search-row">
+<input id="searchInput" placeholder="ابحث عن منتج أو ماركة...">
+<button class="btn gold" id="searchBtn">بحث</button>
+</div>
+<div class="categories" id="categories"></div>
+<div class="section-title">
+<h2 id="productsHeading">أحدث المنتجات</h2>
+<span class="status" id="productCount"></span>
+</div>
+<div class="products" id="productsGrid">
+<div class="empty">جاري تحميل المنتجات...</div>
+</div>
 </main>
-
 <footer>© 2026 Brands Plus - All Rights Reserved</footer>
 
-<!-- نافذة تسجيل دخول العميل -->
 <div class="modal" id="customerLoginModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>تسجيل دخول العملاء</h2>
-   <button class="close" data-close="customerLoginModal">×</button>
-  </div>
-  <p class="status">سجل دخولك باستخدام حساب Google للمتابعة والشراء.</p>
-  <button class="google-btn" id="googleLoginBtn">G &nbsp; المتابعة باستخدام Google</button>
-  <div class="message" id="googleMessage"></div>
-  <hr class="divider">
-  <p style="text-align:center">هل أنت التاجر؟</p>
-  <button class="btn secondary" style="width:100%" id="openMerchantLoginBtn">تسجيل دخول التاجر</button>
- </div>
+<div class="modal-box">
+<div class="modal-head"><h2>تسجيل دخول العملاء</h2><button class="close" data-close="customerLoginModal">×</button></div>
+<p class="status">سجل دخولك باستخدام حساب Google للمتابعة والشراء.</p>
+<button class="google-btn" id="googleLoginBtn">G &nbsp; المتابعة باستخدام Google</button>
+<div class="message" id="googleMessage"></div>
+<hr class="divider">
+<p style="text-align:center">هل أنت التاجر؟</p>
+<button class="btn secondary" style="width:100%" id="openMerchantLoginBtn">تسجيل دخول التاجر</button>
+</div>
 </div>
 
-<!-- نافذة تسجيل دخول التاجر -->
 <div class="modal" id="loginModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>دخول التاجر</h2>
-   <button class="close" data-close="loginModal">×</button>
-  </div>
-  <div class="form-group">
-   <label>البريد الإلكتروني</label>
-   <input id="merchantEmail" type="email" value="ahmed.u.farag@gmail.com" autocomplete="username">
-  </div>
-  <div class="form-group">
-   <label>كلمة المرور</label>
-   <input id="merchantPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-  </div>
-  <button class="btn" style="width:100%" id="merchantLogin">تسجيل الدخول</button>
-  <div class="message" id="merchantMessage"></div>
- </div>
+<div class="modal-box">
+<div class="modal-head"><h2>دخول التاجر</h2><button class="close" data-close="loginModal">×</button></div>
+<div class="form-group"><label>البريد الإلكتروني</label><input id="merchantEmail" type="email" value="ahmed.u.farag@gmail.com" autocomplete="username"></div>
+<div class="form-group"><label>كلمة المرور</label><input id="merchantPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div>
+<button class="btn" style="width:100%" id="merchantLogin">تسجيل الدخول</button>
+<div class="message" id="merchantMessage"></div>
+</div>
 </div>
 
-<!-- استكمال بيانات العميل -->
 <div class="modal" id="customerProfileModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>استكمال بيانات الحساب</h2>
-   <button class="close" data-close="customerProfileModal">×</button>
-  </div>
-  <p class="status">من فضلك أدخل بياناتك لإتمام الطلبات.</p>
-  <div class="form-group"><label>الاسم بالكامل</label><input id="customerName" placeholder="الاسم بالكامل"></div>
-  <div class="form-group"><label>رقم الهاتف</label><input id="customerPhone" type="tel" placeholder="01xxxxxxxxx"></div>
-  <div class="form-group"><label>العنوان بالتفصيل</label><textarea id="customerAddress" rows="3" placeholder="المحافظة، المنطقة، الشارع، رقم العقار"></textarea></div>
-  <button class="btn gold" style="width:100%" id="saveCustomerProfile">حفظ البيانات</button>
-  <div class="message" id="profileMessage"></div>
- </div>
+<div class="modal-box">
+<div class="modal-head"><h2>استكمال بيانات الحساب</h2><button class="close" data-close="customerProfileModal">×</button></div>
+<p class="status">من فضلك أدخل بياناتك لإتمام الطلبات.</p>
+<div class="form-group"><label>الاسم بالكامل</label><input id="customerName" placeholder="الاسم بالكامل"></div>
+<div class="form-group"><label>رقم الهاتف</label><input id="customerPhone" type="tel" placeholder="01xxxxxxxxx"></div>
+<div class="form-group"><label>العنوان بالتفصيل</label><textarea id="customerAddress" rows="3" placeholder="المحافظة، المنطقة، الشارع، رقم العقار"></textarea></div>
+<button class="btn gold" style="width:100%" id="saveCustomerProfile">حفظ البيانات</button>
+<div class="message" id="profileMessage"></div>
+</div>
 </div>
 
-<!-- حساب العميل -->
 <div class="modal" id="customerAccountModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>حسابي</h2>
-   <button class="close" data-close="customerAccountModal">×</button>
-  </div>
-  <p id="accountEmail" class="status"></p>
-  <div class="form-group"><label>الاسم</label><input id="accountName" readonly></div>
-  <div class="form-group"><label>رقم الهاتف</label><input id="accountPhone" readonly></div>
-  <div class="form-group"><label>العنوان</label><textarea id="accountAddress" rows="2" readonly></textarea></div>
-  <div class="form-actions">
-   <button class="btn secondary" id="editCustomerProfile">تعديل البيانات</button>
-   <button class="btn danger" id="customerLogout">تسجيل الخروج</button>
-  </div>
- </div>
+<div class="modal-box">
+<div class="modal-head"><h2>حسابي</h2><button class="close" data-close="customerAccountModal">×</button></div>
+<p id="accountEmail" class="status"></p>
+<div class="form-group"><label>الاسم</label><input id="accountName" readonly></div>
+<div class="form-group"><label>رقم الهاتف</label><input id="accountPhone" readonly></div>
+<div class="form-group"><label>العنوان</label><textarea id="accountAddress" rows="2" readonly></textarea></div>
+<div class="form-actions">
+<button class="btn secondary" id="editCustomerProfile">تعديل البيانات</button>
+<button class="btn danger" id="customerLogout">تسجيل الخروج</button>
+</div>
+</div>
 </div>
 
-<!-- تفاصيل المنتج -->
 <div class="modal" id="productModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>تفاصيل المنتج</h2>
-   <button class="close" data-close="productModal">×</button>
-  </div>
-  <img id="detailImage" class="detail-img" src="" alt="صورة المنتج">
-  <div class="gallery" id="detailGallery"></div>
-  <div class="brand" id="detailBrand"></div>
-  <h3 id="detailName"></h3>
-  <p id="detailDescription" class="status"></p>
-  <div><span class="price" id="detailPrice"></span><span class="old-price" id="detailOldPrice"></span></div>
-  <button class="btn gold" style="width:100%;margin-top:15px" id="detailAddCart">أضف إلى السلة</button>
- </div>
+<div class="modal-box">
+<div class="modal-head"><h2>تفاصيل المنتج</h2><button class="close" data-close="productModal">×</button></div>
+<img id="detailImage" class="detail-img" src="" alt="صورة المنتج">
+<div class="gallery" id="detailGallery"></div>
+<div class="brand" id="detailBrand"></div>
+<h3 id="detailName"></h3>
+<p id="detailDescription" class="status"></p>
+<div class="form-group" id="detailSizeGroup">
+<label>اختر المقاس</label>
+<select id="selectedSize"><option value="">اختر المقاس</option></select>
+</div>
+<div><span class="price" id="detailPrice"></span><span class="old-price" id="detailOldPrice"></span></div>
+<button class="btn gold" style="width:100%;margin-top:15px" id="detailAddCart">أضف إلى السلة</button>
+</div>
 </div>
 
-<!-- السلة -->
 <div class="modal" id="cartModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>سلة المشتريات</h2>
-   <button class="close" data-close="cartModal">×</button>
-  </div>
-  <div id="cartItems"></div>
-  <div class="total"><span>الإجمالي</span><span id="cartTotal">0 ج.م</span></div>
-  <hr class="divider">
-  <div class="form-group"><label>اسم المستلم</label><input id="checkoutName" placeholder="الاسم بالكامل"></div>
-  <div class="form-group"><label>رقم الهاتف</label><input id="checkoutPhone" type="tel" placeholder="رقم الهاتف"></div>
-  <div class="form-group"><label>العنوان</label><textarea id="checkoutAddress" rows="2" placeholder="العنوان بالتفصيل"></textarea></div>
-  <button class="btn gold" style="width:100%" id="checkoutBtn">تأكيد الطلب عبر واتساب</button>
-  <div class="message" id="checkoutMessage"></div>
- </div>
+<div class="modal-box">
+<div class="modal-head"><h2>سلة المشتريات</h2><button class="close" data-close="cartModal">×</button></div>
+<div id="cartItems"></div>
+<div class="total"><span>الإجمالي</span><span id="cartTotal">0 ج.م</span></div>
+<hr class="divider">
+<div class="form-group"><label>اسم المستلم</label><input id="checkoutName" placeholder="الاسم بالكامل"></div>
+<div class="form-group"><label>رقم الهاتف</label><input id="checkoutPhone" type="tel" placeholder="رقم الهاتف"></div>
+<div class="form-group"><label>العنوان</label><textarea id="checkoutAddress" rows="2" placeholder="العنوان بالتفصيل"></textarea></div>
+<button class="btn gold" style="width:100%" id="checkoutBtn">تأكيد الطلب عبر واتساب</button>
+<div class="message" id="checkoutMessage"></div>
+</div>
 </div>
 
-<!-- لوحة التاجر -->
 <div class="modal" id="adminModal">
- <div class="modal-box" style="max-width:700px">
-  <div class="modal-head">
-   <h2>لوحة تحكم التاجر</h2>
-   <button class="close" data-close="adminModal">×</button>
-  </div>
-  <div class="admin-tabs">
-   <button class="btn" id="showProductsTab">المنتجات</button>
-   <button class="btn secondary" id="showAddTab">إضافة منتج</button>
-   <button class="btn secondary" id="showOrdersTab">الطلبات</button>
-   <button class="btn danger" id="merchantLogout">خروج</button>
-  </div>
+<div class="modal-box" style="max-width:700px">
+<div class="modal-head"><h2>لوحة تحكم التاجر</h2><button class="close" data-close="adminModal">×</button></div>
+<div class="admin-tabs">
+<button class="btn" id="showProductsTab">المنتجات</button>
+<button class="btn secondary" id="showAddTab">إضافة منتج</button>
+<button class="btn secondary" id="showOrdersTab">الطلبات</button>
+<button class="btn danger" id="merchantLogout">خروج</button>
+</div>
+<section id="adminProductsSection">
+<h3>إدارة المنتجات</h3>
+<div id="adminProductsList"></div>
+</section>
+<section id="adminAddSection" class="hidden">
+<h3 id="adminFormTitle">إضافة منتج جديد</h3>
+<input type="hidden" id="editProductId">
+<div class="form-group"><label>اسم المنتج</label><input id="pName" placeholder="اسم المنتج"></div>
+<div class="form-group"><label>الماركة</label><input id="pBrand" placeholder="اسم الماركة"></div>
+<div class="form-group">
+<label>التصنيف</label>
+<select id="pCategory">
+<option>سويت شيرت</option><option>تيشرت</option><option>بنطلون</option>
+<option>قميص</option><option>شورت</option><option>شنطة</option>
+<option>أحذية</option><option>جاكيت</option><option>أخرى</option>
+</select>
+</div>
 
-  <section id="adminProductsSection">
-   <h3>إدارة المنتجات</h3>
-   <div id="adminProductsList"></div>
-  </section>
+<!-- المقاسات -->
+<div class="form-group">
+<label>المقاسات المتاحة للمنتج</label>
+<div id="sizeOptions" class="size-options"></div>
+<p class="status">حدد المقاسات المتاحة. يمكنك اختيار أكثر من مقاس.</p>
+</div>
 
-  <section id="adminAddSection" class="hidden">
-   <h3 id="adminFormTitle">إضافة منتج جديد</h3>
-   <input type="hidden" id="editProductId">
-   <div class="form-group"><label>اسم المنتج</label><input id="pName" placeholder="اسم المنتج"></div>
-   <div class="form-group"><label>الماركة</label><input id="pBrand" placeholder="اسم الماركة"></div>
-   <div class="form-group">
-    <label>التصنيف</label>
-    <select id="pCategory">
-     <option>سويت شيرت</option><option>تيشرت</option><option>بنطلون</option>
-     <option>قميص</option><option>شورت</option><option>شنطة</option>
-     <option>أحذية</option><option>جاكيت</option><option>أخرى</option>
-    </select>
-   </div>
-   <div class="form-group"><label>السعر الحالي</label><input id="pPrice" type="number" min="0" placeholder="السعر"></div>
-   <div class="form-group"><label>السعر قبل الخصم</label><input id="pOldPrice" type="number" min="0" placeholder="السعر القديم"></div>
-   <div class="form-group"><label>الوصف</label><textarea id="pDescription" rows="3" placeholder="وصف المنتج"></textarea></div>
-   <div class="form-group"><label>صور المنتج (حتى 10 صور)</label><input id="pImages" type="file" accept="image/*" multiple></div>
-   <p class="status" id="existingImagesText"></p>
-   <button class="btn gold" style="width:100%" id="saveProductBtn">حفظ المنتج</button>
-   <button class="btn secondary" style="width:100%;margin-top:8px" id="cancelEditBtn">إلغاء</button>
-   <div class="message" id="productMessage"></div>
-  </section>
-
-  <section id="adminOrdersSection" class="hidden">
-   <h3>طلبات العملاء</h3>
-   <div id="ordersList">جاري تحميل الطلبات...</div>
-  </section>
- </div>
+<div class="form-group"><label>السعر الحالي</label><input id="pPrice" type="number" min="0" placeholder="السعر"></div>
+<div class="form-group"><label>السعر قبل الخصم</label><input id="pOldPrice" type="number" min="0" placeholder="السعر القديم"></div>
+<div class="form-group"><label>الوصف</label><textarea id="pDescription" rows="3" placeholder="وصف المنتج"></textarea></div>
+<div class="form-group"><label>صور المنتج (حتى 10 صور)</label><input id="pImages" type="file" accept="image/*" multiple></div>
+<p class="status" id="existingImagesText"></p>
+<button class="btn gold" style="width:100%" id="saveProductBtn">حفظ المنتج</button>
+<button class="btn secondary" style="width:100%;margin-top:8px" id="cancelEditBtn">إلغاء</button>
+<div class="message" id="productMessage"></div>
+</section>
+<section id="adminOrdersSection" class="hidden">
+<h3>طلبات العملاء</h3>
+<div id="ordersList">جاري تحميل الطلبات...</div>
+</section>
+</div>
 </div>
 
 <script>
-/* إعدادات Supabase */
-const SUPABASE_URL = "https://nomsikomeqqfarugfnqk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_kMydgO5ubdoRN1tUH2xVTA_BQVfrc6h";
-const MERCHANT_EMAIL = "ahmed.u.farag@gmail.com";
-const SITE_URL = "https://bashmohandes-ahmed.github.io/shop/";
-const WHATSAPP_NUMBER = "201014562028";
-const STORAGE_BUCKET = "product-images";
+const SUPABASE_URL="https://nomsikomeqqfarugfnqk.supabase.co";
+const SUPABASE_KEY="sb_publishable_kMydgO5ubdoRN1tUH2xVTA_BQVfrc6h";
+const SITE_URL="https://bashmohandes-ahmed.github.io/shop/";
+const WHATSAPP_NUMBER="201014562028";
+const STORAGE_BUCKET="product-images";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let products=[];
 let cart=JSON.parse(localStorage.getItem("bp_cart")||"[]");
@@ -318,654 +288,652 @@ let currentUser=null;
 let isAdmin=false;
 let currentCustomerProfile=null;
 let selectedProduct=null;
-let currentImages=[];
 let activeCategory="الكل";
 let language="ar";
 let editingImages=[];
 
-const categories=[
- "الكل","سويت شيرت","تيشرت","بنطلون","قميص","شورت",
- "شنطة","أحذية","جاكيت","أخرى"
-];
-
+const categories=["الكل","سويت شيرت","تيشرت","بنطلون","قميص","شورت","شنطة","أحذية","جاكيت","أخرى"];
 const $=id=>document.getElementById(id);
 const money=value=>Number(value||0).toLocaleString("en-US")+" ج.م";
-const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function showModal(id){$(id).classList.add("show")}
 function hideModal(id){$(id).classList.remove("show")}
-
-document.querySelectorAll("[data-close]").forEach(btn=>{
- btn.addEventListener("click",()=>hideModal(btn.dataset.close));
-});
-document.querySelectorAll(".modal").forEach(modal=>{
- modal.addEventListener("click",e=>{
-  if(e.target===modal)modal.classList.remove("show");
- });
-});
-
 function setMessage(id,message){$(id).textContent=message||""}
 
+document.querySelectorAll("[data-close]").forEach(btn=>{
+btn.addEventListener("click",()=>hideModal(btn.dataset.close));
+});
+document.querySelectorAll(".modal").forEach(modal=>{
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+});
+
 function getImages(product){
- let imgs=Array.isArray(product.images)?product.images:[];
- if(!imgs.length&&product.img)imgs=[product.img];
- return [...new Set(imgs.filter(Boolean))];
+let imgs=Array.isArray(product.images)?product.images:[];
+if(!imgs.length&&product.img)imgs=[product.img];
+return [...new Set(imgs.filter(Boolean))];
 }
 
-/* التصنيفات */
+/* تحديد المقاسات حسب التصنيف */
+function getSizesForCategory(category){
+if(category==="أحذية")return ["39","40","41","42","43","44","45","46"];
+if(["تيشرت","سويت شيرت","قميص","جاكيت"].includes(category))
+return ["XS","S","M","L","XL","XXL","XXXL"];
+if(["بنطلون","شورت"].includes(category))
+return ["28","29","30","31","32","33","34","36","38","40"];
+if(category==="شنطة"||category==="أخرى")return ["One Size"];
+return ["S","M","L","XL","XXL"];
+}
+
+function renderSizeOptions(selected=[]){
+const category=$("pCategory").value;
+const sizes=getSizesForCategory(category);
+$("sizeOptions").innerHTML=sizes.map(size=>`
+<label class="size-choice">
+<input type="checkbox" value="${escapeHTML(size)}" class="product-size"
+${selected.includes(size)?"checked":""}>
+${escapeHTML(size)}
+</label>`).join("");
+}
+
+$("pCategory").addEventListener("change",()=>renderSizeOptions());
+
+/* عرض التصنيفات */
 function renderCategories(){
- $("categories").innerHTML=categories.map(cat=>
- `<button class="category ${activeCategory===cat?"active":""}" data-category="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`
- ).join("");
- document.querySelectorAll("[data-category]").forEach(btn=>{
-  btn.onclick=()=>{
-   activeCategory=btn.dataset.category;
-   renderCategories();
-   renderProducts();
-  };
- });
+$("categories").innerHTML=categories.map(cat=>
+`<button class="category ${activeCategory===cat?"active":""}" data-category="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`
+).join("");
+document.querySelectorAll("[data-category]").forEach(btn=>{
+btn.onclick=()=>{
+activeCategory=btn.dataset.category;
+renderCategories();
+renderProducts();
+};
+});
 }
 
-/* المنتجات */
+/* تحميل المنتجات */
 async function loadProducts(){
- $("productsGrid").innerHTML='<div class="empty">جاري تحميل المنتجات...</div>';
- const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
- if(error){
-  console.error(error);
-  $("productsGrid").innerHTML='<div class="empty">تعذر تحميل المنتجات. تأكد من إعداد جدول products في Supabase.</div>';
-  return;
- }
- products=data||[];
- renderProducts();
- renderAdminProducts();
+$("productsGrid").innerHTML='<div class="empty">جاري تحميل المنتجات...</div>';
+const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+if(error){
+console.error(error);
+$("productsGrid").innerHTML='<div class="empty">تعذر تحميل المنتجات. تحقق من جدول products.</div>';
+return;
+}
+products=data||[];
+renderProducts();
+renderAdminProducts();
 }
 
 function renderProducts(){
- const term=$("searchInput").value.trim().toLowerCase();
- const filtered=products.filter(p=>{
-  const matchesCategory=activeCategory==="الكل"||p.category===activeCategory;
-  const text=[p.name,p.brand,p.category,p.description].join(" ").toLowerCase();
-  return matchesCategory&&text.includes(term);
- });
- $("productCount").textContent=filtered.length+" منتج";
- if(!filtered.length){
-  $("productsGrid").innerHTML='<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
-  return;
- }
- $("productsGrid").innerHTML=filtered.map(p=>{
-  const imgs=getImages(p);
-  const image=imgs[0]||"https://placehold.co/600x700?text=Brands+Plus";
-  const discount=p.old_price&&Number(p.old_price)>Number(p.price)
-   ?Math.round((1-Number(p.price)/Number(p.old_price))*100):0;
-  return `<article class="product" data-product="${escapeHTML(p.id)}">
-   <div class="product-img">
-    <img src="${escapeHTML(image)}" alt="${escapeHTML(p.name)}" loading="lazy">
-    ${discount?`<span class="discount">خصم ${discount}%</span>`:""}
-   </div>
-   <div class="product-info">
-    <div class="brand">${escapeHTML(p.brand||"")}</div>
-    <div class="product-name">${escapeHTML(p.name)}</div>
-    <span class="price">${money(p.price)}</span>
-    ${p.old_price?`<span class="old-price">${money(p.old_price)}</span>`:""}
-    <button class="btn gold add-cart-btn" data-add="${escapeHTML(p.id)}">أضف إلى السلة</button>
-   </div>
-  </article>`;
- }).join("");
+const term=$("searchInput").value.trim().toLowerCase();
+const filtered=products.filter(p=>{
+const matchesCategory=activeCategory==="الكل"||p.category===activeCategory;
+const text=[p.name,p.brand,p.category,p.description].join(" ").toLowerCase();
+return matchesCategory&&text.includes(term);
+});
+$("productCount").textContent=filtered.length+" منتج";
+if(!filtered.length){
+$("productsGrid").innerHTML='<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
+return;
+}
+$("productsGrid").innerHTML=filtered.map(p=>{
+const imgs=getImages(p);
+const image=imgs[0]||"https://placehold.co/600x700?text=Brands+Plus";
+const discount=p.old_price&&Number(p.old_price)>Number(p.price)?Math.round((1-Number(p.price)/Number(p.old_price))*100):0;
+return `<article class="product" data-product="${escapeHTML(p.id)}">
+<div class="product-img">
+<img src="${escapeHTML(image)}" alt="${escapeHTML(p.name)}" loading="lazy">
+${discount?`<span class="discount">خصم ${discount}%</span>`:""}
+</div>
+<div class="product-info">
+<div class="brand">${escapeHTML(p.brand||"")}</div>
+<div class="product-name">${escapeHTML(p.name)}</div>
+<span class="price">${money(p.price)}</span>
+${p.old_price?`<span class="old-price">${money(p.old_price)}</span>`:""}
+<button class="btn gold add-cart-btn" data-add="${escapeHTML(p.id)}">أضف إلى السلة</button>
+</div></article>`;
+}).join("");
 
- document.querySelectorAll("[data-product]").forEach(card=>{
-  card.onclick=e=>{
-   if(e.target.closest("[data-add]"))return;
-   openProduct(card.dataset.product);
-  };
- });
- document.querySelectorAll("[data-add]").forEach(btn=>{
-  btn.onclick=e=>{
-   e.stopPropagation();
-   addToCart(btn.dataset.add);
-  };
- });
+document.querySelectorAll("[data-product]").forEach(card=>{
+card.onclick=e=>{if(e.target.closest("[data-add]"))return;openProduct(card.dataset.product)};
+});
+document.querySelectorAll("[data-add]").forEach(btn=>{
+btn.onclick=e=>{e.stopPropagation();openProduct(btn.dataset.add)};
+});
 }
 
 $("searchInput").addEventListener("input",renderProducts);
 $("searchBtn").onclick=renderProducts;
 
+/* تفاصيل المنتج والمقاس */
 function openProduct(id){
- selectedProduct=products.find(p=>String(p.id)===String(id));
- if(!selectedProduct)return;
- const imgs=getImages(selectedProduct);
- $("detailImage").src=imgs[0]||"https://placehold.co/600x700";
- $("detailBrand").textContent=selectedProduct.brand||"";
- $("detailName").textContent=selectedProduct.name||"";
- $("detailDescription").textContent=selectedProduct.description||"";
- $("detailPrice").textContent=money(selectedProduct.price);
- $("detailOldPrice").textContent=selectedProduct.old_price?money(selectedProduct.old_price):"";
- $("detailGallery").innerHTML=imgs.map((src,i)=>
-  `<img src="${escapeHTML(src)}" class="${i===0?"selected":""}" data-image="${i}">`
- ).join("");
- document.querySelectorAll("[data-image]").forEach(img=>{
-  img.onclick=()=>{
-   $("detailImage").src=imgs[Number(img.dataset.image)];
-   document.querySelectorAll("[data-image]").forEach(x=>x.classList.remove("selected"));
-   img.classList.add("selected");
-  };
- });
- showModal("productModal");
+selectedProduct=products.find(p=>String(p.id)===String(id));
+if(!selectedProduct)return;
+const imgs=getImages(selectedProduct);
+$("detailImage").src=imgs[0]||"https://placehold.co/600x700";
+$("detailBrand").textContent=selectedProduct.brand||"";
+$("detailName").textContent=selectedProduct.name||"";
+$("detailDescription").textContent=selectedProduct.description||"";
+$("detailPrice").textContent=money(selectedProduct.price);
+$("detailOldPrice").textContent=selectedProduct.old_price?money(selectedProduct.old_price):"";
+
+const sizes=Array.isArray(selectedProduct.sizes)?selectedProduct.sizes:[];
+$("detailSizeGroup").classList.toggle("hidden",sizes.length===0);
+$("selectedSize").innerHTML='<option value="">اختر المقاس</option>'+sizes.map(size=>
+`<option value="${escapeHTML(size)}">${escapeHTML(size)}</option>`).join("");
+
+$("detailGallery").innerHTML=imgs.map((src,i)=>
+`<img src="${escapeHTML(src)}" class="${i===0?"selected":""}" data-image="${i}">`).join("");
+document.querySelectorAll("[data-image]").forEach(img=>{
+img.onclick=()=>{
+$("detailImage").src=imgs[Number(img.dataset.image)];
+document.querySelectorAll("[data-image]").forEach(x=>x.classList.remove("selected"));
+img.classList.add("selected");
+};
+});
+showModal("productModal");
 }
+
+/* إضافة المنتج للسلة مع المقاس */
+function addToCart(id,size){
+const product=products.find(p=>String(p.id)===String(id));
+if(!product)return;
+const sizes=Array.isArray(product.sizes)?product.sizes:[];
+if(sizes.length&&!size){
+alert("من فضلك اختر المقاس أولاً");
+return;
+}
+const found=cart.find(item=>String(item.id)===String(id)&&(item.size||"")===(size||""));
+if(found)found.qty++;
+else cart.push({id:product.id,qty:1,size:size||""});
+saveCart();
+alert("تمت إضافة المنتج إلى السلة");
+}
+
 $("detailAddCart").onclick=()=>{
- if(selectedProduct)addToCart(selectedProduct.id);
- hideModal("productModal");
+if(!selectedProduct)return;
+const size=$("selectedSize").value;
+const sizes=Array.isArray(selectedProduct.sizes)?selectedProduct.sizes:[];
+if(sizes.length&&!size){alert("من فضلك اختر المقاس");return}
+addToCart(selectedProduct.id,size);
+hideModal("productModal");
 };
 
 /* السلة */
 function saveCart(){
- localStorage.setItem("bp_cart",JSON.stringify(cart));
- updateCartCount();
+localStorage.setItem("bp_cart",JSON.stringify(cart));
+updateCartCount();
 }
 function updateCartCount(){
- $("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
-}
-function addToCart(id){
- const product=products.find(p=>String(p.id)===String(id));
- if(!product)return;
- const found=cart.find(i=>String(i.id)===String(id));
- if(found)found.qty++;
- else cart.push({id:product.id,qty:1});
- saveCart();
- alert("تمت إضافة المنتج إلى السلة");
+$("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
 }
 function cartProducts(){
- return cart.map(item=>{
-  const product=products.find(p=>String(p.id)===String(item.id));
-  return product?{...product,qty:item.qty}:null;
- }).filter(Boolean);
+return cart.map(item=>{
+const product=products.find(p=>String(p.id)===String(item.id));
+return product?{...product,qty:item.qty,size:item.size||""}:null;
+}).filter(Boolean);
 }
+
 function renderCart(){
- const items=cartProducts();
- if(!items.length){
-  $("cartItems").innerHTML='<div class="empty">السلة فارغة</div>';
-  $("cartTotal").textContent=money(0);
-  return;
- }
- $("cartItems").innerHTML=items.map(p=>`
-  <div class="cart-item">
-   <img src="${escapeHTML(getImages(p)[0]||"https://placehold.co/100")}">
-   <div class="cart-item-info">
-    <b>${escapeHTML(p.name)}</b>
-    <div class="status">${money(p.price)}</div>
-    <div class="qty">
-     <button data-qty-plus="${escapeHTML(p.id)}">+</button>
-     <span>${p.qty}</span>
-     <button data-qty-minus="${escapeHTML(p.id)}">−</button>
-     <button class="status" data-remove="${escapeHTML(p.id)}">حذف</button>
-    </div>
-   </div>
-   <b>${money(Number(p.price)*p.qty)}</b>
-  </div>`).join("");
- const total=items.reduce((s,p)=>s+Number(p.price)*p.qty,0);
- $("cartTotal").textContent=money(total);
- document.querySelectorAll("[data-qty-plus]").forEach(b=>b.onclick=()=>{
-  const item=cart.find(x=>String(x.id)===b.dataset.qtyPlus);
-  if(item)item.qty++;
-  saveCart();renderCart();
- });
- document.querySelectorAll("[data-qty-minus]").forEach(b=>b.onclick=()=>{
-  const item=cart.find(x=>String(x.id)===b.dataset.qtyMinus);
-  if(item)item.qty--;
-  cart=cart.filter(x=>x.qty>0);
-  saveCart();renderCart();
- });
- document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{
-  cart=cart.filter(x=>String(x.id)!==b.dataset.remove);
-  saveCart();renderCart();
- });
+const items=cartProducts();
+if(!items.length){
+$("cartItems").innerHTML='<div class="empty">السلة فارغة</div>';
+$("cartTotal").textContent=money(0);
+return;
 }
+$("cartItems").innerHTML=items.map((p,index)=>`
+<div class="cart-item">
+<img src="${escapeHTML(getImages(p)[0]||"https://placehold.co/100")}">
+<div class="cart-item-info">
+<b>${escapeHTML(p.name)}</b>
+${p.size?`<div class="status">المقاس: ${escapeHTML(p.size)}</div>`:""}
+<div class="status">${money(p.price)}</div>
+<div class="qty">
+<button data-qty-plus="${index}">+</button>
+<span>${p.qty}</span>
+<button data-qty-minus="${index}">−</button>
+<button class="status" data-remove="${index}">حذف</button>
+</div>
+</div>
+<b>${money(Number(p.price)*p.qty)}</b>
+</div>`).join("");
+const total=items.reduce((s,p)=>s+Number(p.price)*p.qty,0);
+$("cartTotal").textContent=money(total);
+
+document.querySelectorAll("[data-qty-plus]").forEach(b=>b.onclick=()=>{
+cart[Number(b.dataset.qtyPlus)].qty++;
+saveCart();renderCart();
+});
+document.querySelectorAll("[data-qty-minus]").forEach(b=>b.onclick=()=>{
+const index=Number(b.dataset.qtyMinus);
+cart[index].qty--;
+cart=cart.filter(x=>x.qty>0);
+saveCart();renderCart();
+});
+document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{
+cart.splice(Number(b.dataset.remove),1);
+saveCart();renderCart();
+});
+}
+
 $("cartBtn").onclick=()=>{
- renderCart();
- if(currentCustomerProfile){
-  $("checkoutName").value=currentCustomerProfile.full_name||"";
-  $("checkoutPhone").value=currentCustomerProfile.phone||"";
-  $("checkoutAddress").value=currentCustomerProfile.address||"";
- }
- showModal("cartModal");
+renderCart();
+if(currentCustomerProfile){
+$("checkoutName").value=currentCustomerProfile.full_name||"";
+$("checkoutPhone").value=currentCustomerProfile.phone||"";
+$("checkoutAddress").value=currentCustomerProfile.address||"";
+}
+showModal("cartModal");
 };
 
-/* تسجيل دخول Google للعميل */
+/* دخول العميل بجوجل */
 $("loginBtn").onclick=()=>showModal("customerLoginModal");
 $("openMerchantLoginBtn").onclick=()=>{
- hideModal("customerLoginModal");
- showModal("loginModal");
+hideModal("customerLoginModal");
+showModal("loginModal");
 };
-
 $("googleLoginBtn").onclick=async()=>{
- const button=$("googleLoginBtn");
- button.disabled=true;
- setMessage("googleMessage","جاري تحويلك إلى Google...");
- try{
-  const {error}=await db.auth.signInWithOAuth({
-   provider:"google",
-   options:{
-    redirectTo:SITE_URL,
-    queryParams:{access_type:"offline",prompt:"select_account"}
-   }
-  });
-  if(error)throw error;
- }catch(error){
-  console.error(error);
-  setMessage("googleMessage","تعذر تسجيل الدخول: "+error.message);
-  button.disabled=false;
- }
+const button=$("googleLoginBtn");
+button.disabled=true;
+setMessage("googleMessage","جاري تحويلك إلى Google...");
+try{
+const {error}=await db.auth.signInWithOAuth({
+provider:"google",
+options:{
+redirectTo:SITE_URL,
+queryParams:{access_type:"offline",prompt:"select_account"}
+}
+});
+if(error)throw error;
+}catch(error){
+console.error(error);
+setMessage("googleMessage","تعذر تسجيل الدخول: "+error.message);
+button.disabled=false;
+}
 };
 
 /* بيانات العميل */
 async function loadCustomerProfile(){
- if(!currentUser)return null;
- const {data,error}=await db.from("customer_profiles")
-  .select("*").eq("id",currentUser.id).maybeSingle();
- if(error){
-  console.error(error);
-  return null;
- }
- currentCustomerProfile=data;
- return data;
+if(!currentUser)return null;
+const {data,error}=await db.from("customer_profiles").select("*").eq("id",currentUser.id).maybeSingle();
+if(error){console.error(error);return null}
+currentCustomerProfile=data;
+return data;
 }
+
 function openProfileForm(profile){
- $("customerName").value=profile?.full_name||currentUser?.user_metadata?.full_name||"";
- $("customerPhone").value=profile?.phone||"";
- $("customerAddress").value=profile?.address||"";
- setMessage("profileMessage","");
- showModal("customerProfileModal");
+$("customerName").value=profile?.full_name||currentUser?.user_metadata?.full_name||"";
+$("customerPhone").value=profile?.phone||"";
+$("customerAddress").value=profile?.address||"";
+setMessage("profileMessage","");
+showModal("customerProfileModal");
 }
+
 $("saveCustomerProfile").onclick=async()=>{
- if(!currentUser)return;
- const full_name=$("customerName").value.trim();
- const phone=$("customerPhone").value.trim();
- const address=$("customerAddress").value.trim();
- if(!full_name||!phone||!address){
-  setMessage("profileMessage","من فضلك أكمل الاسم ورقم الهاتف والعنوان.");
-  return;
- }
- const button=$("saveCustomerProfile");
- button.disabled=true;
- try{
-  const {data,error}=await db.from("customer_profiles").upsert({
-   id:currentUser.id,full_name,phone,address,updated_at:new Date().toISOString()
-  },{onConflict:"id"}).select().single();
-  if(error)throw error;
-  currentCustomerProfile=data;
-  hideModal("customerProfileModal");
-  updateHeader();
- }catch(error){
-  console.error(error);
-  setMessage("profileMessage","تعذر حفظ البيانات: "+error.message);
- }finally{
-  button.disabled=false;
- }
+if(!currentUser)return;
+const full_name=$("customerName").value.trim();
+const phone=$("customerPhone").value.trim();
+const address=$("customerAddress").value.trim();
+if(!full_name||!phone||!address){
+setMessage("profileMessage","من فضلك أكمل الاسم ورقم الهاتف والعنوان.");
+return;
+}
+const button=$("saveCustomerProfile");
+button.disabled=true;
+try{
+const {data,error}=await db.from("customer_profiles").upsert({
+id:currentUser.id,full_name,phone,address,updated_at:new Date().toISOString()
+},{onConflict:"id"}).select().single();
+if(error)throw error;
+currentCustomerProfile=data;
+hideModal("customerProfileModal");
+updateHeader();
+}catch(error){
+console.error(error);
+setMessage("profileMessage","تعذر حفظ البيانات: "+error.message);
+}finally{button.disabled=false}
 };
 
 function updateHeader(){
- $("loginBtn").classList.toggle("hidden",!!currentUser);
- $("customerAccountBtn").classList.toggle("hidden",!currentUser||isAdmin);
- $("adminBtn").classList.toggle("hidden",!isAdmin);
+$("loginBtn").classList.toggle("hidden",!!currentUser);
+$("customerAccountBtn").classList.toggle("hidden",!currentUser||isAdmin);
+$("adminBtn").classList.toggle("hidden",!isAdmin);
 }
-async function refreshSession(){
- const {data:{session}}=await db.auth.getSession();
- currentUser=session?.user||null;
- isAdmin=false;
- currentCustomerProfile=null;
 
- if(currentUser){
-  const {data:profile}=await db.from("profiles")
-   .select("role").eq("id",currentUser.id).maybeSingle();
-  isAdmin=profile?.role==="admin";
-  if(!isAdmin){
-   const customer=await loadCustomerProfile();
-   if(!customer){
-    updateHeader();
-    openProfileForm(null);
-    return;
-   }
-  }
- }
- updateHeader();
+async function refreshSession(){
+const {data:{session}}=await db.auth.getSession();
+currentUser=session?.user||null;
+isAdmin=false;
+currentCustomerProfile=null;
+if(currentUser){
+const {data:profile}=await db.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();
+isAdmin=profile?.role==="admin";
+if(!isAdmin){
+const customer=await loadCustomerProfile();
+if(!customer){
+updateHeader();
+openProfileForm(null);
+return;
+}
+}
+}
+updateHeader();
 }
 
 /* حساب العميل */
 $("customerAccountBtn").onclick=()=>{
- if(!currentCustomerProfile)return;
- $("accountEmail").textContent=currentUser?.email||"";
- $("accountName").value=currentCustomerProfile.full_name||"";
- $("accountPhone").value=currentCustomerProfile.phone||"";
- $("accountAddress").value=currentCustomerProfile.address||"";
- showModal("customerAccountModal");
+if(!currentCustomerProfile)return;
+$("accountEmail").textContent=currentUser?.email||"";
+$("accountName").value=currentCustomerProfile.full_name||"";
+$("accountPhone").value=currentCustomerProfile.phone||"";
+$("accountAddress").value=currentCustomerProfile.address||"";
+showModal("customerAccountModal");
 };
 $("editCustomerProfile").onclick=()=>{
- hideModal("customerAccountModal");
- openProfileForm(currentCustomerProfile);
+hideModal("customerAccountModal");
+openProfileForm(currentCustomerProfile);
 };
 $("customerLogout").onclick=async()=>{
- await db.auth.signOut();
- currentUser=null;
- currentCustomerProfile=null;
- isAdmin=false;
- updateHeader();
- hideModal("customerAccountModal");
+await db.auth.signOut();
+currentUser=null;currentCustomerProfile=null;isAdmin=false;
+updateHeader();hideModal("customerAccountModal");
 };
 
-/* تسجيل دخول التاجر */
+/* دخول التاجر */
 $("merchantLogin").onclick=async()=>{
- const email=$("merchantEmail").value.trim();
- const password=$("merchantPassword").value;
- if(!email||!password){
-  setMessage("merchantMessage","أدخل البريد وكلمة المرور.");
-  return;
- }
- const button=$("merchantLogin");
- button.disabled=true;
- try{
-  const {error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  await refreshSession();
-  if(!isAdmin){
-   await db.auth.signOut();
-   currentUser=null;
-   updateHeader();
-   throw new Error("هذا الحساب ليس لديه صلاحية التاجر. تحقق من profiles.role.");
-  }
-  hideModal("loginModal");
-  showModal("adminModal");
-  renderAdminProducts();
- }catch(error){
-  setMessage("merchantMessage","تعذر تسجيل الدخول: "+error.message);
- }finally{
-  button.disabled=false;
- }
+const email=$("merchantEmail").value.trim();
+const password=$("merchantPassword").value;
+if(!email||!password){setMessage("merchantMessage","أدخل البريد وكلمة المرور.");return}
+const button=$("merchantLogin");
+button.disabled=true;
+try{
+const {error}=await db.auth.signInWithPassword({email,password});
+if(error)throw error;
+await refreshSession();
+if(!isAdmin){
+await db.auth.signOut();
+currentUser=null;
+updateHeader();
+throw new Error("هذا الحساب ليس لديه صلاحية التاجر. تحقق من profiles.role.");
+}
+hideModal("loginModal");
+showModal("adminModal");
+renderAdminProducts();
+}catch(error){
+setMessage("merchantMessage","تعذر تسجيل الدخول: "+error.message);
+}finally{button.disabled=false}
 };
+
 $("merchantLogout").onclick=async()=>{
- await db.auth.signOut();
- currentUser=null;isAdmin=false;currentCustomerProfile=null;
- updateHeader();
- hideModal("adminModal");
+await db.auth.signOut();
+currentUser=null;isAdmin=false;currentCustomerProfile=null;
+updateHeader();hideModal("adminModal");
 };
 
 /* لوحة التاجر */
 function showAdminSection(section){
- ["adminProductsSection","adminAddSection","adminOrdersSection"].forEach(id=>$(id).classList.add("hidden"));
- $(section).classList.remove("hidden");
+["adminProductsSection","adminAddSection","adminOrdersSection"].forEach(id=>$(id).classList.add("hidden"));
+$(section).classList.remove("hidden");
 }
 $("showProductsTab").onclick=()=>{showAdminSection("adminProductsSection");renderAdminProducts()};
 $("showAddTab").onclick=()=>{resetProductForm();showAdminSection("adminAddSection")};
 $("showOrdersTab").onclick=()=>{showAdminSection("adminOrdersSection");loadOrders()};
 
 function renderAdminProducts(){
- if(!isAdmin)return;
- if(!products.length){
-  $("adminProductsList").innerHTML='<p class="empty">لا توجد منتجات.</p>';
-  return;
- }
- $("adminProductsList").innerHTML=products.map(p=>`
-  <div class="admin-product">
-   <img src="${escapeHTML(getImages(p)[0]||"https://placehold.co/100")}">
-   <div class="admin-product-info">
-    <div><b>${escapeHTML(p.name)}</b></div>
-    <div class="status">${money(p.price)} - ${escapeHTML(p.category||"")}</div>
-   </div>
-   <button class="btn secondary" data-edit="${escapeHTML(p.id)}">تعديل</button>
-   <button class="btn danger" data-delete="${escapeHTML(p.id)}">حذف</button>
-  </div>`).join("");
- document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
- document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete));
+if(!isAdmin)return;
+if(!products.length){$("adminProductsList").innerHTML='<p class="empty">لا توجد منتجات.</p>';return}
+$("adminProductsList").innerHTML=products.map(p=>`
+<div class="admin-product">
+<img src="${escapeHTML(getImages(p)[0]||"https://placehold.co/100")}">
+<div class="admin-product-info">
+<div><b>${escapeHTML(p.name)}</b></div>
+<div class="status">${money(p.price)} - ${escapeHTML(p.category||"")}</div>
+<div class="status">المقاسات: ${escapeHTML((Array.isArray(p.sizes)?p.sizes:[]).join(", ")||"غير محدد")}</div>
+</div>
+<button class="btn secondary" data-edit="${escapeHTML(p.id)}">تعديل</button>
+<button class="btn danger" data-delete="${escapeHTML(p.id)}">حذف</button>
+</div>`).join("");
+document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
+document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete));
 }
+
 function resetProductForm(){
- $("editProductId").value="";
- $("pName").value="";
- $("pBrand").value="";
- $("pCategory").value="سويت شيرت";
- $("pPrice").value="";
- $("pOldPrice").value="";
- $("pDescription").value="";
- $("pImages").value="";
- $("existingImagesText").textContent="";
- $("adminFormTitle").textContent="إضافة منتج جديد";
- $("saveProductBtn").textContent="حفظ المنتج";
- setMessage("productMessage","");
- editingImages=[];
+$("editProductId").value="";
+$("pName").value="";
+$("pBrand").value="";
+$("pCategory").value="سويت شيرت";
+$("pPrice").value="";
+$("pOldPrice").value="";
+$("pDescription").value="";
+$("pImages").value="";
+$("existingImagesText").textContent="";
+$("adminFormTitle").textContent="إضافة منتج جديد";
+$("saveProductBtn").textContent="حفظ المنتج";
+setMessage("productMessage","");
+editingImages=[];
+renderSizeOptions([]);
 }
+
 function editProduct(id){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
- resetProductForm();
- $("editProductId").value=p.id;
- $("pName").value=p.name||"";
- $("pBrand").value=p.brand||"";
- $("pCategory").value=p.category||"أخرى";
- $("pPrice").value=p.price??"";
- $("pOldPrice").value=p.old_price??"";
- $("pDescription").value=p.description||"";
- editingImages=getImages(p);
- $("existingImagesText").textContent="عدد الصور الحالية: "+editingImages.length+" - رفع صور جديدة سيضيفها للصور الحالية.";
- $("adminFormTitle").textContent="تعديل المنتج";
- $("saveProductBtn").textContent="حفظ التعديلات";
- showAdminSection("adminAddSection");
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return;
+resetProductForm();
+$("editProductId").value=p.id;
+$("pName").value=p.name||"";
+$("pBrand").value=p.brand||"";
+$("pCategory").value=p.category||"أخرى";
+renderSizeOptions(Array.isArray(p.sizes)?p.sizes:[]);
+$("pPrice").value=p.price??"";
+$("pOldPrice").value=p.old_price??"";
+$("pDescription").value=p.description||"";
+editingImages=getImages(p);
+$("existingImagesText").textContent="عدد الصور الحالية: "+editingImages.length+" - الصور الجديدة ستضاف إلى الصور الحالية.";
+$("adminFormTitle").textContent="تعديل المنتج";
+$("saveProductBtn").textContent="حفظ التعديلات";
+showAdminSection("adminAddSection");
 }
+
 $("cancelEditBtn").onclick=()=>{
- resetProductForm();
- showAdminSection("adminProductsSection");
+resetProductForm();
+showAdminSection("adminProductsSection");
 };
 
 async function uploadProductImages(files){
- const urls=[];
- for(const file of files){
-  if(!file.type.startsWith("image/"))continue;
-  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
-  const path=`products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-  const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{
-   cacheControl:"31536000",upsert:false
-  });
-  if(error)throw error;
-  const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(path);
-  urls.push(data.publicUrl);
- }
- return urls;
+const urls=[];
+for(const file of files){
+if(!file.type.startsWith("image/"))continue;
+const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
+const path=`products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{cacheControl:"31536000",upsert:false});
+if(error)throw error;
+const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+urls.push(data.publicUrl);
 }
+return urls;
+}
+
+/* حفظ المنتج مع المقاسات */
 $("saveProductBtn").onclick=async()=>{
- if(!isAdmin){setMessage("productMessage","يجب تسجيل الدخول كتاجر.");return;}
- const name=$("pName").value.trim();
- const price=Number($("pPrice").value);
- if(!name||$("pPrice").value===""||price<0){
-  setMessage("productMessage","أدخل اسم المنتج وسعرًا صحيحًا.");
-  return;
- }
- const button=$("saveProductBtn");
- button.disabled=true;
- setMessage("productMessage","جاري حفظ المنتج...");
- try{
-  const files=Array.from($("pImages").files||[]);
-  const newImages=await uploadProductImages(files);
-  const images=[...editingImages,...newImages].slice(0,10);
-  const payload={
-   name,
-   brand:$("pBrand").value.trim(),
-   category:$("pCategory").value,
-   price,
-   old_price:$("pOldPrice").value===""?null:Number($("pOldPrice").value),
-   description:$("pDescription").value.trim(),
-   images,
-   img:images[0]||null
-  };
-  const editId=$("editProductId").value;
-  let result;
-  if(editId){
-   result=await db.from("products").update(payload).eq("id",editId);
-  }else{
-   result=await db.from("products").insert(payload);
-  }
-  if(result.error)throw result.error;
-  setMessage("productMessage","تم حفظ المنتج بنجاح.");
-  resetProductForm();
-  await loadProducts();
-  showAdminSection("adminProductsSection");
- }catch(error){
-  console.error(error);
-  setMessage("productMessage","حدث خطأ: "+error.message);
- }finally{
-  button.disabled=false;
- }
+if(!isAdmin){setMessage("productMessage","يجب تسجيل الدخول كتاجر.");return}
+const name=$("pName").value.trim();
+const price=Number($("pPrice").value);
+if(!name||$("pPrice").value===""||price<0){
+setMessage("productMessage","أدخل اسم المنتج وسعرًا صحيحًا.");return;
+}
+const button=$("saveProductBtn");
+button.disabled=true;
+setMessage("productMessage","جاري حفظ المنتج...");
+try{
+const files=Array.from($("pImages").files||[]);
+const newImages=await uploadProductImages(files);
+const images=[...editingImages,...newImages].slice(0,10);
+const sizes=Array.from(document.querySelectorAll(".product-size:checked")).map(input=>input.value);
+const payload={
+name,
+brand:$("pBrand").value.trim(),
+category:$("pCategory").value,
+price,
+old_price:$("pOldPrice").value===""?null:Number($("pOldPrice").value),
+description:$("pDescription").value.trim(),
+images,
+img:images[0]||null,
+sizes
 };
+const editId=$("editProductId").value;
+let result;
+if(editId)result=await db.from("products").update(payload).eq("id",editId);
+else result=await db.from("products").insert(payload);
+if(result.error)throw result.error;
+setMessage("productMessage","تم حفظ المنتج بنجاح.");
+resetProductForm();
+await loadProducts();
+showAdminSection("adminProductsSection");
+}catch(error){
+console.error(error);
+setMessage("productMessage","حدث خطأ: "+error.message);
+}finally{button.disabled=false}
+};
+
 async function deleteProduct(id){
- if(!confirm("هل أنت متأكد من حذف المنتج؟"))return;
- const {error}=await db.from("products").delete().eq("id",id);
- if(error){alert("تعذر الحذف: "+error.message);return;}
- await loadProducts();
+if(!confirm("هل أنت متأكد من حذف المنتج؟"))return;
+const {error}=await db.from("products").delete().eq("id",id);
+if(error){alert("تعذر الحذف: "+error.message);return}
+await loadProducts();
 }
 
 /* الطلبات */
 async function loadOrders(){
- if(!isAdmin)return;
- $("ordersList").textContent="جاري تحميل الطلبات...";
- const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
- if(error){
-  $("ordersList").textContent="تعذر تحميل الطلبات: "+error.message;
-  return;
- }
- if(!data?.length){
-  $("ordersList").innerHTML='<p class="empty">لا توجد طلبات حتى الآن.</p>';
-  return;
- }
- $("ordersList").innerHTML=data.map(order=>{
-  const items=Array.isArray(order.items)?order.items:[];
-  return `<div class="order-card">
-   <b>طلب رقم: ${escapeHTML(order.id)}</b>
-   <p>العميل: ${escapeHTML(order.customer_name||"")}</p>
-   <p>الهاتف: ${escapeHTML(order.phone||"")}</p>
-   <p>العنوان: ${escapeHTML(order.address||"")}</p>
-   <p>الإجمالي: <b>${money(order.total)}</b></p>
-   <p>المنتجات: ${items.map(i=>escapeHTML(i.name)+" × "+escapeHTML(i.qty)).join("، ")}</p>
-   <p>الحالة: ${escapeHTML(order.status||"جديد")}</p>
-   <select data-status="${escapeHTML(order.id)}">
-    <option value="جديد" ${order.status==="جديد"?"selected":""}>جديد</option>
-    <option value="قيد التجهيز" ${order.status==="قيد التجهيز"?"selected":""}>قيد التجهيز</option>
-    <option value="تم الشحن" ${order.status==="تم الشحن"?"selected":""}>تم الشحن</option>
-    <option value="مكتمل" ${order.status==="مكتمل"?"selected":""}>مكتمل</option>
-    <option value="ملغي" ${order.status==="ملغي"?"selected":""}>ملغي</option>
-   </select>
-  </div>`;
- }).join("");
- document.querySelectorAll("[data-status]").forEach(select=>{
-  select.onchange=async()=>{
-   const {error}=await db.from("orders").update({status:select.value}).eq("id",select.dataset.status);
-   if(error)alert("تعذر تحديث الحالة: "+error.message);
-  };
- });
+if(!isAdmin)return;
+$("ordersList").textContent="جاري تحميل الطلبات...";
+const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+if(error){$("ordersList").textContent="تعذر تحميل الطلبات: "+error.message;return}
+if(!data?.length){$("ordersList").innerHTML='<p class="empty">لا توجد طلبات حتى الآن.</p>';return}
+$("ordersList").innerHTML=data.map(order=>{
+const items=Array.isArray(order.items)?order.items:[];
+return `<div class="order-card">
+<b>طلب رقم: ${escapeHTML(order.id)}</b>
+<p>العميل: ${escapeHTML(order.customer_name||"")}</p>
+<p>الهاتف: ${escapeHTML(order.phone||"")}</p>
+<p>العنوان: ${escapeHTML(order.address||"")}</p>
+<p>الإجمالي: <b>${money(order.total)}</b></p>
+<p>المنتجات: ${items.map(i=>escapeHTML(i.name)+(i.size?" - مقاس "+escapeHTML(i.size):"")+" × "+escapeHTML(i.qty)).join("، ")}</p>
+<p>الحالة: ${escapeHTML(order.status||"جديد")}</p>
+<select data-status="${escapeHTML(order.id)}">
+<option value="جديد" ${order.status==="جديد"?"selected":""}>جديد</option>
+<option value="قيد التجهيز" ${order.status==="قيد التجهيز"?"selected":""}>قيد التجهيز</option>
+<option value="تم الشحن" ${order.status==="تم الشحن"?"selected":""}>تم الشحن</option>
+<option value="مكتمل" ${order.status==="مكتمل"?"selected":""}>مكتمل</option>
+<option value="ملغي" ${order.status==="ملغي"?"selected":""}>ملغي</option>
+</select>
+</div>`;
+}).join("");
+document.querySelectorAll("[data-status]").forEach(select=>{
+select.onchange=async()=>{
+const {error}=await db.from("orders").update({status:select.value}).eq("id",select.dataset.status);
+if(error)alert("تعذر تحديث الحالة: "+error.message);
+};
+});
 }
 
-/* إتمام الطلب */
+/* تأكيد الطلب */
 $("checkoutBtn").onclick=async()=>{
- const items=cartProducts();
- if(!items.length){setMessage("checkoutMessage","السلة فارغة.");return;}
- const customer_name=$("checkoutName").value.trim();
- const phone=$("checkoutPhone").value.trim();
- const address=$("checkoutAddress").value.trim();
- if(!customer_name||!phone||!address){
-  setMessage("checkoutMessage","أكمل الاسم ورقم الهاتف والعنوان.");
-  return;
- }
- if(!currentUser){
-  setMessage("checkoutMessage","سجل الدخول بحساب Google أولًا لإتمام الطلب.");
-  hideModal("cartModal");
-  showModal("customerLoginModal");
-  return;
- }
- if(!currentCustomerProfile){
-  setMessage("checkoutMessage","أكمل بيانات حسابك أولًا.");
-  openProfileForm(null);
-  return;
- }
- const total=items.reduce((s,p)=>s+Number(p.price)*p.qty,0);
- const orderItems=items.map(p=>({
-  id:p.id,name:p.name,brand:p.brand||"",price:Number(p.price),
-  qty:p.qty,img:getImages(p)[0]||""
- }));
- const button=$("checkoutBtn");
- button.disabled=true;
- setMessage("checkoutMessage","جاري تسجيل الطلب...");
- try{
-  const {data,error}=await db.from("orders").insert({
-   customer_name,phone,address,items:orderItems,total,
-   status:"جديد",customer_id:currentUser.id
-  }).select().single();
-  if(error)throw error;
-  let message="طلب جديد من Brands Plus%0A";
-  message+="رقم الطلب: "+encodeURIComponent(data.id)+"%0A";
-  message+="الاسم: "+encodeURIComponent(customer_name)+"%0A";
-  message+="الهاتف: "+encodeURIComponent(phone)+"%0A";
-  message+="العنوان: "+encodeURIComponent(address)+"%0A%0A";
-  items.forEach(p=>{
-   message+=encodeURIComponent(p.name)+" × "+p.qty+" = "+encodeURIComponent(money(p.price*p.qty))+"%0A";
-  });
-  message+="%0Aالإجمالي: "+encodeURIComponent(money(total));
-  cart=[];
-  saveCart();
-  hideModal("cartModal");
-  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank");
-  alert("تم تسجيل طلبك بنجاح.");
- }catch(error){
-  console.error(error);
-  setMessage("checkoutMessage","تعذر تسجيل الطلب: "+error.message);
- }finally{
-  button.disabled=false;
- }
+const items=cartProducts();
+if(!items.length){setMessage("checkoutMessage","السلة فارغة.");return}
+const customer_name=$("checkoutName").value.trim();
+const phone=$("checkoutPhone").value.trim();
+const address=$("checkoutAddress").value.trim();
+if(!customer_name||!phone||!address){
+setMessage("checkoutMessage","أكمل الاسم ورقم الهاتف والعنوان.");return;
+}
+if(!currentUser){
+setMessage("checkoutMessage","سجل الدخول بحساب Google أولًا لإتمام الطلب.");
+hideModal("cartModal");showModal("customerLoginModal");return;
+}
+if(!currentCustomerProfile){
+setMessage("checkoutMessage","أكمل بيانات حسابك أولًا.");
+openProfileForm(null);return;
+}
+const total=items.reduce((s,p)=>s+Number(p.price)*p.qty,0);
+const orderItems=items.map(p=>({
+id:p.id,name:p.name,brand:p.brand||"",price:Number(p.price),
+qty:p.qty,size:p.size||"",img:getImages(p)[0]||""
+}));
+const button=$("checkoutBtn");
+button.disabled=true;
+setMessage("checkoutMessage","جاري تسجيل الطلب...");
+try{
+const {data,error}=await db.from("orders").insert({
+customer_name,phone,address,items:orderItems,total,
+status:"جديد",customer_id:currentUser.id
+}).select().single();
+if(error)throw error;
+let message="طلب جديد من Brands Plus%0A";
+message+="رقم الطلب: "+encodeURIComponent(data.id)+"%0A";
+message+="الاسم: "+encodeURIComponent(customer_name)+"%0A";
+message+="الهاتف: "+encodeURIComponent(phone)+"%0A";
+message+="العنوان: "+encodeURIComponent(address)+"%0A%0A";
+items.forEach(p=>{
+message+=encodeURIComponent(p.name);
+if(p.size)message+=" - مقاس "+encodeURIComponent(p.size);
+message+=" × "+p.qty+" = "+encodeURIComponent(money(p.price*p.qty))+"%0A";
+});
+message+="%0Aالإجمالي: "+encodeURIComponent(money(total));
+cart=[];
+saveCart();
+hideModal("cartModal");
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank");
+alert("تم تسجيل طلبك بنجاح.");
+}catch(error){
+console.error(error);
+setMessage("checkoutMessage","تعذر تسجيل الطلب: "+error.message);
+}finally{button.disabled=false}
 };
 
 /* اللغة */
 $("langBtn").onclick=()=>{
- language=language==="ar"?"en":"ar";
- document.documentElement.lang=language;
- document.documentElement.dir=language==="ar"?"rtl":"ltr";
- $("langBtn").textContent=language==="ar"?"English":"العربية";
- $("heroTitle").textContent=language==="ar"?"اكتشف البراندات بأسعار الأوتلت":"Discover brands at outlet prices";
- $("heroText").textContent=language==="ar"?"اختار ستايلك المفضل بأفضل الأسعار":"Choose your favorite style at the best prices";
- $("productsHeading").textContent=language==="ar"?"أحدث المنتجات":"Latest Products";
- $("searchInput").placeholder=language==="ar"?"ابحث عن منتج أو ماركة...":"Search for a product or brand...";
- $("searchBtn").textContent=language==="ar"?"بحث":"Search";
- $("loginBtn").textContent=language==="ar"?"حسابي":"My Account";
- $("customerAccountBtn").textContent=language==="ar"?"حسابي":"My Account";
- $("cartBtn").childNodes[0].textContent=language==="ar"?"السلة (":"Cart (";
- $("categories").innerHTML=categories.map(cat=>{
-  const translations={"الكل":"All","سويت شيرت":"Sweatshirt","تيشرت":"T-shirt","بنطلون":"Pants","قميص":"Shirt","شورت":"Shorts","شنطة":"Bag","أحذية":"Shoes","جاكيت":"Jacket","أخرى":"Other"};
-  return `<button class="category ${activeCategory===cat?"active":""}" data-category="${escapeHTML(cat)}">${language==="ar"?escapeHTML(cat):translations[cat]}</button>`;
- }).join("");
- document.querySelectorAll("[data-category]").forEach(btn=>{
-  btn.onclick=()=>{activeCategory=categories.find(c=>c===btn.textContent)||"الكل";renderCategories();renderProducts()};
- });
+language=language==="ar"?"en":"ar";
+document.documentElement.lang=language;
+document.documentElement.dir=language==="ar"?"rtl":"ltr";
+$("langBtn").textContent=language==="ar"?"English":"العربية";
+$("heroTitle").textContent=language==="ar"?"اكتشف البراندات بأسعار الأوتلت":"Discover brands at outlet prices";
+$("heroText").textContent=language==="ar"?"اختار ستايلك المفضل بأفضل الأسعار":"Choose your favorite style at the best prices";
+$("productsHeading").textContent=language==="ar"?"أحدث المنتجات":"Latest Products";
+$("searchInput").placeholder=language==="ar"?"ابحث عن منتج أو ماركة...":"Search for a product or brand...";
+$("searchBtn").textContent=language==="ar"?"بحث":"Search";
+$("loginBtn").textContent=language==="ar"?"حسابي":"My Account";
+$("customerAccountBtn").textContent=language==="ar"?"حسابي":"My Account";
+renderCategories();
+renderProducts();
 };
 
 /* الوضع الليلي */
 $("themeBtn").onclick=()=>{
- document.body.classList.toggle("dark");
- const dark=document.body.classList.contains("dark");
- localStorage.setItem("bp_dark",dark?"1":"0");
- $("themeBtn").textContent=dark?"☀":"☾";
+document.body.classList.toggle("dark");
+const dark=document.body.classList.contains("dark");
+localStorage.setItem("bp_dark",dark?"1":"0");
+$("themeBtn").textContent=dark?"☀":"☾";
 };
 if(localStorage.getItem("bp_dark")==="1"){
- document.body.classList.add("dark");
- $("themeBtn").textContent="☀";
+document.body.classList.add("dark");
+$("themeBtn").textContent="☀";
 }
 
-/* مراقبة حالة تسجيل الدخول */
+/* متابعة حالة الدخول */
 db.auth.onAuthStateChange(async(event,session)=>{
- if(event==="INITIAL_SESSION")return;
- currentUser=session?.user||null;
- await refreshSession();
+if(event==="INITIAL_SESSION")return;
+currentUser=session?.user||null;
+await refreshSession();
 });
 
 /* تشغيل الموقع */
 async function init(){
- renderCategories();
- updateCartCount();
- await refreshSession();
- await loadProducts();
+renderCategories();
+renderSizeOptions([]);
+updateCartCount();
+await refreshSession();
+await loadProducts();
 }
 init();
 </script>
