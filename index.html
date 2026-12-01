@@ -274,8 +274,6 @@ color:var(--ink)
 
 dialog::backdrop{background:rgba(0,0,0,.55)}
 
-/* معرض الصور - حتى 7 صور */
-
 .gallery{
 display:grid;
 grid-template-columns:1fr;
@@ -556,7 +554,18 @@ function render(){
 var f=$('filters');
 f.textContent='';
 
-['الكل','هدوم','شنط','أحذية','جاكيت'].forEach(function(c){
+[
+'الكل',
+'سويت شيرت',
+'تيشرتات',
+'بناطيل',
+'قميص',
+'شورتات',
+'شنط',
+'أحذية',
+'جاكيت',
+'أخرى'
+].forEach(function(c){
 
 var b=el('button','chip',c);
 
@@ -694,21 +703,15 @@ var gallery=$('gallery');
 
 gallery.textContent='';
 
-/* دعم الصور من images أو img و img2 حتى img7 */
-
 var photos=Array.isArray(p.images)
 ?p.images
 :[p.img,p.img2,p.img3,p.img4,p.img5,p.img6,p.img7];
-
-/* الحد الأقصى 7 صور */
 
 photos=photos
 .filter(function(src){
 return typeof src==='string'&&src.trim()!=='';
 })
 .slice(0,7);
-
-/* عرض الصور */
 
 photos.forEach(function(src,index){
 
@@ -970,4 +973,3 @@ render();
 
 </body>
 </html>
-
