@@ -62,6 +62,9 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 .admin-tabs button.active{background:var(--orange);color:#fff}
 .small{font-size:12px;color:var(--muted)}
 .hidden{display:none!important}
+.image-preview-wrap{margin-top:8px}
+.image-preview{width:100%;max-width:230px;height:200px;object-fit:contain;background:var(--bg);border:1px dashed var(--line);border-radius:10px;display:block}
+.image-help{font-size:12px;color:var(--muted);margin-top:6px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:175px}.container{padding:15px}.hero{padding:32px 20px}.nav{padding:10px}.logo{font-size:20px}.actions .btn{padding:8px 10px;font-size:12px}}
 </style>
@@ -86,19 +89,14 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
   <p id="heroDesc">ملابس وشنط وأحذية من أشهر الماركات بأسعار أوتلت</p>
   <input class="search" id="searchInput" placeholder="ابحث عن منتج أو ماركة...">
  </section>
-
  <div class="section-head"><h2 id="categoriesTitle">تسوق حسب التصنيف</h2></div>
  <div class="categories" id="categories"></div>
-
  <div class="section-head">
   <h2 id="productsTitle">أحدث المنتجات</h2>
   <span class="small" id="productsCount"></span>
  </div>
- <section class="grid" id="productsGrid">
-  <div class="empty">جاري تحميل المنتجات...</div>
- </section>
+ <section class="grid" id="productsGrid"><div class="empty">جاري تحميل المنتجات...</div></section>
 </main>
-
 <footer>© 2026 Brands Plus — All rights reserved</footer>
 
 <!-- Login -->
@@ -106,10 +104,8 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
  <div class="modal">
   <button class="close" data-close="loginModal">×</button>
   <h2 id="loginTitle">تسجيل الدخول</h2>
-  <p class="small">اختر طريقة تسجيل الدخول المناسبة</p>
-  <button class="btn" style="width:100%;margin:8px 0" id="googleLogin">المتابعة باستخدام Google</button>
-  <div style="text-align:center;margin:12px;color:var(--muted)">أو دخول التاجر</div>
-  <div class="field"><label>اسم المستخدم</label><input id="merchantUsername" placeholder="merchant" autocomplete="username"></div>
+  <p class="small">دخول التاجر</p>
+  <div class="field"><label>البريد الإلكتروني</label><input id="merchantUsername" type="email" placeholder="ahmed.u.farag@gmail.com" autocomplete="username"></div>
   <div class="field"><label>كلمة المرور</label><input id="merchantPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div>
   <button class="btn" style="width:100%" id="merchantLogin">دخول التاجر</button>
   <p class="small" id="loginMessage"></p>
@@ -163,7 +159,19 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
    </div>
    <div class="field"><label>السعر</label><input id="pPrice" type="number" min="0"></div>
    <div class="field"><label>السعر قبل الخصم (اختياري)</label><input id="pOldPrice" type="number" min="0"></div>
-   <div class="field"><label>رابط الصورة أو مسارها</label><input id="pImage" placeholder="images/product.jpg"></div>
+
+   <div class="field">
+    <label for="pImageFile">صورة المنتج من جهازك</label>
+    <input id="pImageFile" type="file" accept="image/*">
+    <div class="image-preview-wrap">
+     <img id="imagePreview" class="image-preview hidden" alt="معاينة صورة المنتج">
+     <p id="imagePreviewText" class="image-help">اختر صورة من جهازك لمعاينتها قبل الحفظ.</p>
+    </div>
+    <button type="button" class="btn secondary" id="clearImageBtn">إلغاء الصورة المختارة</button>
+    <p class="image-help">الصيغ المدعومة: JPG و PNG و WEBP. الحد الأقصى 5 ميجابايت.</p>
+   </div>
+
+   <div class="field"><label>أو رابط الصورة / مسارها (اختياري)</label><input id="pImage" placeholder="https://example.com/product.jpg أو images/product.jpg"></div>
    <div class="field"><label>الوصف</label><textarea id="pDescription"></textarea></div>
    <button class="btn" id="saveProductBtn">حفظ المنتج</button>
    <button class="btn secondary" id="cancelEditBtn">إلغاء التعديل</button>
@@ -183,8 +191,9 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 const SUPABASE_URL = "https://nomsikomeqqfarugfnqk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_kMydgO5ubdoRN1tUH2xVTA_BQVfrc6h";
 const WHATSAPP_NUMBER = "201014562028";
-const MERCHANT_USERNAME = "merchant";
 const MERCHANT_EMAIL = "ahmed.u.farag@gmail.com";
+const STORAGE_BUCKET = "product-images";
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -194,6 +203,8 @@ let currentCategory = "الكل";
 let currentUser = null;
 let isAdmin = false;
 let language = localStorage.getItem("bp_language") || "ar";
+let selectedImageFile = null;
+let previewObjectUrl = null;
 
 const categories = ["الكل","سويت شيرت","تيشرت","بنطلون","قميص","شورت","شنطة","أحذية","جاكيت","أخرى"];
 const translations = {
@@ -268,28 +279,21 @@ function showDetails(id){
  showModal("detailsModal");
 }
 
-/* تسجيل دخول Google للعملاء */
+/* دخول التاجر بالبريد الإلكتروني */
 document.getElementById("loginBtn").onclick=()=>showModal("loginModal");
-document.getElementById("googleLogin").onclick=async()=>{
- const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
- if(error)document.getElementById("loginMessage").textContent=error.message;
-};
-
-/* دخول التاجر: Supabase Auth يستخدم البريد وكلمة المرور داخليًا */
 document.getElementById("merchantLogin").onclick=async()=>{
- const username=document.getElementById("merchantUsername").value.trim();
+ const email=document.getElementById("merchantUsername").value.trim().toLowerCase();
  const password=document.getElementById("merchantPassword").value;
  const msg=document.getElementById("loginMessage");
- if(username!==MERCHANT_USERNAME){msg.textContent="اسم المستخدم غير صحيح";return}
+ if(email!==MERCHANT_EMAIL.toLowerCase()){msg.textContent="البريد الإلكتروني غير صحيح";return}
  if(!password){msg.textContent="اكتب كلمة المرور";return}
- const {data,error}=await db.auth.signInWithPassword({email:MERCHANT_EMAIL,password});
+ const {error}=await db.auth.signInWithPassword({email:MERCHANT_EMAIL,password});
  if(error){msg.textContent="فشل تسجيل الدخول: "+error.message;return}
  await refreshSession();
  if(!isAdmin){await db.auth.signOut();msg.textContent="الحساب غير مصرح له بدخول لوحة التاجر. راجع إعداد الصلاحيات.";return}
  hideModal("loginModal");showModal("adminModal");
 };
 
-/* التحقق من دور التاجر من جدول profiles في قاعدة البيانات */
 async function refreshSession(){
  const {data}=await db.auth.getSession();
  currentUser=data.session?.user||null;isAdmin=false;
@@ -305,6 +309,58 @@ document.getElementById("adminBtn").onclick=()=>{showModal("adminModal");showAdm
 document.getElementById("logoutBtn").onclick=async()=>{await db.auth.signOut();hideModal("adminModal");await refreshSession()};
 db.auth.onAuthStateChange(()=>setTimeout(refreshSession,0));
 
+/* اختيار الصورة ومعاينتها */
+const imageInput=document.getElementById("pImageFile");
+const imagePreview=document.getElementById("imagePreview");
+const imagePreviewText=document.getElementById("imagePreviewText");
+
+function showImagePreview(src){
+ imagePreview.src=src;
+ imagePreview.classList.remove("hidden");
+ imagePreviewText.textContent="معاينة الصورة المختارة";
+}
+function clearSelectedImage(){
+ selectedImageFile=null;
+ imageInput.value="";
+ if(previewObjectUrl){URL.revokeObjectURL(previewObjectUrl);previewObjectUrl=null}
+ imagePreview.removeAttribute("src");
+ imagePreview.classList.add("hidden");
+ imagePreviewText.textContent="اختر صورة من جهازك لمعاينتها قبل الحفظ.";
+}
+imageInput.addEventListener("change",()=>{
+ const file=imageInput.files && imageInput.files[0];
+ if(!file){clearSelectedImage();return}
+ if(!file.type.startsWith("image/")){
+  alert("من فضلك اختر ملف صورة صالحًا.");
+  clearSelectedImage();return;
+ }
+ if(file.size>MAX_IMAGE_SIZE){
+  alert("حجم الصورة أكبر من 5 ميجابايت. اختر صورة أصغر.");
+  clearSelectedImage();return;
+ }
+ selectedImageFile=file;
+ if(previewObjectUrl)URL.revokeObjectURL(previewObjectUrl);
+ previewObjectUrl=URL.createObjectURL(file);
+ showImagePreview(previewObjectUrl);
+});
+document.getElementById("clearImageBtn").onclick=clearSelectedImage;
+
+/* رفع الصورة إلى Supabase Storage */
+async function uploadProductImage(file){
+ const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const safeExtension=extension||"jpg";
+ const filePath=`products/${Date.now()}-${crypto.randomUUID()}.${safeExtension}`;
+ const {error:uploadError}=await db.storage.from(STORAGE_BUCKET).upload(filePath,file,{
+  cacheControl:"3600",
+  upsert:false,
+  contentType:file.type
+ });
+ if(uploadError)throw uploadError;
+ const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+ if(!data?.publicUrl)throw new Error("تعذر إنشاء رابط عام للصورة");
+ return data.publicUrl;
+}
+
 /* إدارة المنتجات */
 function renderAdminProducts(){
  const host=document.getElementById("adminProductList");if(!host)return;
@@ -315,6 +371,7 @@ function renderAdminProducts(){
 function clearProductForm(){
  ["editProductId","pName","pBrand","pPrice","pOldPrice","pImage","pDescription"].forEach(id=>document.getElementById(id).value="");
  document.getElementById("pCategory").value="سويت شيرت";
+ clearSelectedImage();
 }
 function editProduct(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
@@ -326,32 +383,73 @@ function editProduct(id){
  document.getElementById("pOldPrice").value=p.old_price||"";
  document.getElementById("pImage").value=p.img||"";
  document.getElementById("pDescription").value=p.description||"";
+ clearSelectedImage();
+ if(p.img){
+  showImagePreview(p.img);
+  imagePreviewText.textContent="الصورة الحالية للمنتج. اختر صورة جديدة لاستبدالها.";
+ }
  document.getElementById("adminProducts").scrollIntoView({behavior:"smooth"});
 }
 document.getElementById("cancelEditBtn").onclick=clearProductForm;
+
 document.getElementById("saveProductBtn").onclick=async()=>{
  if(!isAdmin){alert("غير مصرح");return}
+ const saveButton=document.getElementById("saveProductBtn");
  const name=document.getElementById("pName").value.trim();
  const price=Number(document.getElementById("pPrice").value);
  if(!name||!Number.isFinite(price)||price<0){alert("أدخل اسم المنتج وسعرًا صحيحًا");return}
+
  const id=document.getElementById("editProductId").value;
- const payload={
-  name,brand:document.getElementById("pBrand").value.trim(),
-  category:document.getElementById("pCategory").value,price,
-  old_price:Number(document.getElementById("pOldPrice").value)||null,
-  img:document.getElementById("pImage").value.trim(),
-  description:document.getElementById("pDescription").value.trim()
- };
- let result;
- if(id)result=await db.from("products").update(payload).eq("id",id);
- else result=await db.from("products").insert(payload);
- if(result.error){alert("لم يتم الحفظ: "+result.error.message);return}
- clearProductForm();await loadProducts();alert("تم حفظ المنتج");
+ const existingProduct=id?products.find(p=>String(p.id)===String(id)):null;
+ let imageUrl=document.getElementById("pImage").value.trim();
+
+ saveButton.disabled=true;
+ saveButton.textContent="جاري الحفظ...";
+
+ try{
+  /* إذا تم اختيار صورة من الجهاز، ارفعها أولًا */
+  if(selectedImageFile){
+   saveButton.textContent="جاري رفع الصورة...";
+   imageUrl=await uploadProductImage(selectedImageFile);
+  }else if(!imageUrl&&existingProduct){
+   /* احتفظ بالصورة القديمة إذا لم يحدد المستخدم صورة جديدة */
+   imageUrl=existingProduct.img||"";
+  }
+
+  const payload={
+   name,
+   brand:document.getElementById("pBrand").value.trim(),
+   category:document.getElementById("pCategory").value,
+   price,
+   old_price:Number(document.getElementById("pOldPrice").value)||null,
+   img:imageUrl,
+   description:document.getElementById("pDescription").value.trim()
+  };
+
+  saveButton.textContent="جاري حفظ بيانات المنتج...";
+  let result;
+  if(id)result=await db.from("products").update(payload).eq("id",id);
+  else result=await db.from("products").insert(payload);
+
+  if(result.error)throw result.error;
+
+  clearProductForm();
+  await loadProducts();
+  alert("تم حفظ المنتج والصورة بنجاح.");
+ }catch(error){
+  console.error(error);
+  alert("لم يتم حفظ المنتج: "+(error.message||"حدث خطأ غير معروف"));
+ }finally{
+  saveButton.disabled=false;
+  saveButton.textContent="حفظ المنتج";
+ }
 };
+
 async function deleteProduct(id){
  if(!isAdmin||!confirm("هل تريد حذف هذا المنتج؟"))return;
  const {error}=await db.from("products").delete().eq("id",id);
- if(error){alert(error.message);return}await loadProducts();
+ if(error){alert(error.message);return}
+ await loadProducts();
 }
 
 /* الطلبات: حفظ الطلب في Supabase ثم فتح واتساب */
@@ -429,8 +527,6 @@ if(localStorage.getItem("bp_dark")==="1")document.body.classList.add("dark");
 
 (async function init(){
  saveCart();applyLanguage();await loadProducts();await refreshSession();
- const {data}=await db.auth.getSession();
- if(data.session)currentUser=data.session.user;
 })();
 </script>
 </body>
