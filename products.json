@@ -7,17 +7,17 @@
     "price": 3000,
     "oldPrice": 5000,
     "img": "images/Screenshot 2026-12-01 203808.png",
-    "desc": "مثال: تيشيرت قطن ١٠٠٪ متوفر بمقاسات M و L و XL."
+    "desc": " M , L , XL"
   },
   {
-    "id": "p2",
-    "name": "شنطة يد حريمي",
-    "brand": "اسم الماركة",
-    "category": "شنط",
-    "price": 850,
-    "oldPrice": 1700,
-    "img": "images/p2.jpg",
-    "desc": "مثال: شنطة جلد صناعي بلون أسود، فيها جيب داخلي."
+    "id": "Screenshot 2026-12-01 211243.pngp2",
+    "name": "Jack&jons BOMBER JACKET",
+    "brand": "Jack&jons",
+    "category": "جاكيت",
+    "price": 3500,
+    "oldPrice": 4200,
+    "img": "images/Screenshot 2026-12-01 211243.png",
+    "desc": "جاكيت ممتاز"
   },
   {
     "id": "Screenshot 2026-12-01 210817.png",
