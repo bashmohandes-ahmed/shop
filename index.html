@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -113,8 +112,14 @@ hr{border-color:var(--line)}
  <div class="modal">
   <button class="close" data-close="loginModal">×</button>
   <h2>دخول التاجر</h2>
-  <div class="field"><label>البريد الإلكتروني</label><input id="merchantUsername" type="email" autocomplete="username"></div>
-  <div class="field"><label>كلمة المرور</label><input id="merchantPassword" type="password" autocomplete="current-password"></div>
+  <div class="field">
+   <label>اسم المستخدم</label>
+   <input id="merchantUsername" type="text" autocomplete="username" placeholder="أدخل اسم المستخدم">
+  </div>
+  <div class="field">
+   <label>كلمة المرور</label>
+   <input id="merchantPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+  </div>
   <button class="btn" style="width:100%" id="merchantLogin">دخول التاجر</button>
   <p class="small" id="loginMessage"></p>
  </div>
@@ -201,7 +206,11 @@ hr{border-color:var(--line)}
 const SUPABASE_URL = "https://nomsikomeqqfarugfnqk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_kMydgO5ubdoRN1tUH2xVTA_BQVfrc6h";
 const WHATSAPP_NUMBER = "201014562028";
+
+/* بيانات دخول التاجر */
+const MERCHANT_USERNAME = "mercant";
 const MERCHANT_EMAIL = "ahmed.u.farag@gmail.com";
+
 const STORAGE_BUCKET = "product-images";
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const MAX_PRODUCT_IMAGES = 10;
@@ -357,23 +366,44 @@ function setDetailImage(index){
 document.getElementById("loginBtn").onclick=()=>showModal("loginModal");
 
 document.getElementById("merchantLogin").onclick=async()=>{
- const email=document.getElementById("merchantUsername").value.trim().toLowerCase();
+ const username=document.getElementById("merchantUsername").value.trim().toLowerCase();
  const password=document.getElementById("merchantPassword").value;
  const msg=document.getElementById("loginMessage");
- if(email!==MERCHANT_EMAIL.toLowerCase()){msg.textContent="البريد الإلكتروني غير صحيح";return}
- if(!password){msg.textContent="اكتب كلمة المرور";return}
+
+ if(username!==MERCHANT_USERNAME){
+  msg.textContent="اسم المستخدم غير صحيح";
+  return;
+ }
+
+ if(!password){
+  msg.textContent="اكتب كلمة المرور";
+  return;
+ }
+
  const button=document.getElementById("merchantLogin");
  button.disabled=true;
  msg.textContent="جاري تسجيل الدخول...";
- const {error}=await db.auth.signInWithPassword({email:MERCHANT_EMAIL,password});
+
+ const {error}=await db.auth.signInWithPassword({
+  email:MERCHANT_EMAIL,
+  password
+ });
+
  button.disabled=false;
- if(error){msg.textContent="فشل تسجيل الدخول: "+error.message;return}
+
+ if(error){
+  msg.textContent="فشل تسجيل الدخول: "+error.message;
+  return;
+ }
+
  await refreshSession();
+
  if(!isAdmin){
   await db.auth.signOut();
   msg.textContent="الحساب غير مصرح له بدخول لوحة التاجر.";
   return;
  }
+
  hideModal("loginModal");
  showModal("adminModal");
 };
@@ -400,6 +430,12 @@ db.auth.onAuthStateChange((event,session)=>{
   await refreshSession();
  },0);
 });
+
+/* زر لوحة التاجر */
+document.getElementById("adminBtn").onclick=async()=>{
+ await refreshSession();
+ if(isAdmin)showModal("adminModal");
+};
 
 /* إدارة صور المنتجات */
 const imageInput=document.getElementById("pImageFile");
