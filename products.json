@@ -1,12 +1,12 @@
 [
   {
-    "id": "p1",
+    "id": "https://drive.google.com/file/d/1xzxbYXe8WBK4OWLbwlF8Tn1_Gi25G-A-/view?usp=drive_link",
     "name": "تيشيرت قطن رجالي",
     "brand": "اسم الماركة",
     "category": "هدوم",
     "price": 290,
     "oldPrice": 960,
-    "img": "images/p1.jpg",
+    "img": "images/https://drive.google.com/file/d/1xzxbYXe8WBK4OWLbwlF8Tn1_Gi25G-A-/view?usp=drive_link",
     "desc": "مثال: تيشيرت قطن ١٠٠٪ متوفر بمقاسات M و L و XL."
   },
   {
