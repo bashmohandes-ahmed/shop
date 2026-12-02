@@ -88,8 +88,6 @@ hr{border-color:var(--line)}
 .acc-tabs button{flex:1;padding:10px;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid var(--line);font-weight:700}
 .acc-tabs button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
 .msg{font-size:13px;margin:8px 0;color:var(--orange);font-weight:700}
-.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;background:#fff!important;color:#222!important;border:1px solid #ddd!important}
-.google-btn svg{width:19px;height:19px;flex:0 0 19px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:175px}.container{padding:15px}.hero{padding:32px 20px}.nav{padding:10px}.logo{font-size:20px}.actions .btn{padding:8px 10px;font-size:12px}.image-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-main{height:260px}.aud{font-size:14px;padding:11px 4px}}
 </style>
@@ -271,6 +269,7 @@ let currentAudience="الكل";
 let currentSize="";
 let currentUser=null;
 let customerData=null;
+let customerDataError="";
 let isAdmin=false;
 let language=localStorage.getItem("bp_language")||"ar";
 let productImages=[];
@@ -311,9 +310,9 @@ function sizeList(p){return sizeRaw(p).map(s=>s.toLowerCase())}
 
 const translations={
  ar:{login:"دخول التاجر",cart:"السلة",categories:"تسوق حسب التصنيف",products:"أحدث المنتجات",search:"ابحث عن منتج أو ماركة...",add:"أضف للسلة",details:"التفاصيل",empty:"لا توجد منتجات مطابقة",added:"تمت إضافة المنتج للسلة",size:"المقاس",allSizes:"كل المقاسات",sizeFilter:"المقاس:",chooseSize:"اختر المقاس أولاً",
-  account:"حسابي",signin:"تسجيل الدخول",signup:"إنشاء حساب",email:"البريد الإلكتروني",password:"كلمة المرور",name:"الاسم",phone:"رقم الهاتف",address:"العنوان",save:"حفظ البيانات",logout:"تسجيل الخروج",myOrders:"طلباتي",noOrders:"لا توجد طلبات بعد",saved:"تم حفظ بياناتك",hello:"أهلاً",loading:"جاري التحميل...",fillAll:"من فضلك أكمل كل البيانات",passMin:"كلمة المرور 6 أحرف على الأقل",confirmMail:"تم إنشاء الحساب. افحص بريدك لتأكيد الحساب ثم سجّل الدخول.",adminNote:"أنت مسجل دخول كتاجر.",audTitle:"تسوق لـ"},
+  account:"حسابي",signin:"تسجيل الدخول",signup:"إنشاء حساب",username:"اسم المستخدم",email:"البريد الإلكتروني",password:"كلمة المرور",name:"الاسم الكامل",phone:"رقم الهاتف",address:"العنوان",save:"حفظ البيانات",logout:"تسجيل الخروج",myOrders:"طلباتي",noOrders:"لا توجد طلبات بعد",saved:"تم حفظ بياناتك",hello:"أهلاً",loading:"جاري التحميل...",fillAll:"من فضلك أكمل كل البيانات",passMin:"كلمة المرور 6 أحرف على الأقل",confirmMail:"تم إنشاء الحساب. سجّل الدخول باستخدام اسم المستخدم وكلمة المرور.",adminNote:"أنت مسجل دخول كتاجر.",audTitle:"تسوق لـ"},
  en:{login:"Merchant Login",cart:"Cart",categories:"Shop by category",products:"Latest Products",search:"Search products or brands...",add:"Add to cart",details:"Details",empty:"No matching products",added:"Product added to cart",size:"Size",allSizes:"All sizes",sizeFilter:"Size:",chooseSize:"Please choose a size first",
-  account:"My account",signin:"Sign in",signup:"Create account",email:"Email",password:"Password",name:"Name",phone:"Phone",address:"Address",save:"Save details",logout:"Sign out",myOrders:"My orders",noOrders:"No orders yet",saved:"Your details were saved",hello:"Hello",loading:"Loading...",fillAll:"Please fill in all fields",passMin:"Password must be at least 6 characters",confirmMail:"Account created. Check your email to confirm, then sign in.",adminNote:"You are signed in as merchant.",audTitle:"Shop for"}
+  account:"My account",signin:"Sign in",signup:"Create account",username:"Username",email:"Email",password:"Password",name:"Full name",phone:"Phone",address:"Address",save:"Save details",logout:"Sign out",myOrders:"My orders",noOrders:"No orders yet",saved:"Your details were saved",hello:"Hello",loading:"Loading...",fillAll:"Please fill in all fields",passMin:"Password must be at least 6 characters",confirmMail:"Account created. Sign in with your username and password.",adminNote:"You are signed in as merchant.",audTitle:"Shop for"}
 };
 const t=k=>translations[language][k]||k;
 const money=v=>Number(v||0).toLocaleString(language==="ar"?"ar-EG":"en-US")+" EGP";
@@ -534,7 +533,9 @@ function renderAccount(){
   const c=customerData||{};
   host.innerHTML=`
   <h2>${t("hello")} ${esc(c.full_name||"")}</h2>
-  <div class="small">${esc(currentUser.email||"")}</div>
+  <div class="small">${esc(c.username||currentUser.user_metadata?.username||"")}</div>
+  <div class="small">${esc(c.email||currentUser.user_metadata?.email||"")}</div>
+  ${customerDataError?`<p class="msg">${esc(customerDataError)}</p>`:""}
   <div class="field"><label>${t("name")}</label><input id="profName" value="${esc(c.full_name||"")}"></div>
   <div class="field"><label>${t("phone")}</label><input id="profPhone" value="${esc(c.phone||"")}"></div>
   <div class="field"><label>${t("address")}</label><textarea id="profAddress">${esc(c.address||"")}</textarea></div>
@@ -555,108 +556,103 @@ function renderAccount(){
  </div>
  ${accTab==="register"?`
   <div class="field"><label>${t("name")}</label><input id="regName" autocomplete="name"></div>
-  <div class="field"><label>${t("phone")}</label><input id="regPhone" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
-  <div class="field"><label>${t("address")}</label><textarea id="regAddress" autocomplete="street-address"></textarea></div>`:""}
- <div class="field"><label>${t("email")}</label><input id="accEmail" type="email" autocomplete="email"></div>
+  <div class="field"><label>${t("username")}</label><input id="regUsername" autocomplete="username" placeholder="username"></div>
+  <div class="field"><label>${t("phone")}</label><input id="regPhone" type="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+  <div class="field"><label>${t("email")}</label><input id="regEmail" type="email" autocomplete="email"></div>`:`
+  <div class="field"><label>${t("username")}</label><input id="loginUsername" autocomplete="username" placeholder="username"></div>`}
  <div class="field"><label>${t("password")}</label><input id="accPassword" type="password" autocomplete="${accTab==="login"?"current-password":"new-password"}"></div>
  <button class="btn" style="width:100%" id="accSubmit" onclick="${accTab==="login"?"customerLogin()":"customerRegister()"}">${accTab==="login"?t("signin"):t("signup")}</button>
- <div class="small" style="text-align:center;margin:12px 0 4px">${language==="ar"?"أو":"OR"}</div>
- <button class="btn secondary google-btn" type="button" id="googleSignInBtn" onclick="customerGoogleLogin()">
-  ${googleButtonMarkup()}
- </button>
  <p class="msg" id="accMsg"></p>`;
 }
-function googleButtonMarkup(){
- return `
-  <svg viewBox="0 0 48 48" aria-hidden="true">
-   <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z"/>
-   <path fill="#34A853" d="M24 44c5.4 0 9.9-1.8 13.2-4.8l-6.5-5c-1.8 1.2-4 2-6.7 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.7 16.1 44 24 44z"/>
-   <path fill="#FBBC05" d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1A20 20 0 0 0 4 24c0 3.2.8 6.3 2.1 9.2l6.7-5.2z"/>
-   <path fill="#EA4335" d="M24 11.8c2.9 0 5.5 1 7.5 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.1 4 9.4 8.3 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z"/>
-  </svg>
-  <span>${language==="ar"?"المتابعة باستخدام Google":"Continue with Google"}</span>`;
-}
-
 function switchAccTab(tab){accTab=tab;renderAccount()}
 function accMessage(text){const m=document.getElementById("accMsg");if(m)m.textContent=text||""}
 
-async function customerGoogleLogin(){
- const button=document.getElementById("googleSignInBtn");
- if(button){
-  button.disabled=true;
-  button.innerHTML=`<span>${language==="ar"?"جاري تحويلك إلى Google...":"Redirecting to Google..."}</span>`;
- }
- accMessage(language==="ar"?"جاري تحويلك إلى Google...":"Redirecting to Google...");
-
- try{
-  const {error}=await db.auth.signInWithOAuth({
-   provider:"google",
-   options:{
-    redirectTo:window.location.origin,
-    queryParams:{prompt:"select_account"}
-   }
-  });
-  if(error)throw error;
- }catch(error){
-  console.error("Google OAuth:",error);
-  if(button){
-   button.disabled=false;
-   button.innerHTML=googleButtonMarkup();
-  }
-  accMessage(error.message||(language==="ar"?"تعذر تسجيل الدخول باستخدام Google":"Google sign-in failed"));
- }
-}
-
 document.getElementById("accountBtn").onclick=()=>{renderAccount();showModal("accountModal")};
 
+function usernameAuthEmail(username){
+ return String(username||"").trim().toLowerCase()+"@login.brandsplus.invalid";
+}
+function validCustomerUsername(username){
+ return /^[a-zA-Z0-9_.-]{3,24}$/.test(username);
+}
 async function customerLogin(){
- const email=document.getElementById("accEmail").value.trim();
+ const username=document.getElementById("loginUsername")?.value.trim().toLowerCase()||"";
  const password=document.getElementById("accPassword").value;
- if(!email||!password){accMessage(t("fillAll"));return}
+ if(!username||!password){accMessage(t("fillAll"));return}
+ if(!validCustomerUsername(username)){accMessage(language==="ar"?"اسم المستخدم يجب أن يكون من 3 إلى 24 حرفًا أو رقمًا، ويسمح بالنقطة والشرطة والشرطة السفلية.":"Username must be 3-24 characters and may contain letters, numbers, dots, hyphens or underscores.");return}
  const btn=document.getElementById("accSubmit");
  btn.disabled=true;
  accMessage(t("loading"));
- const {error}=await db.auth.signInWithPassword({email,password});
- btn.disabled=false;
- if(error){accMessage(error.message);return}
- await refreshSession();
- renderAccount();
+ try{
+  const {error}=await db.auth.signInWithPassword({email:usernameAuthEmail(username),password});
+  if(error)throw error;
+  await refreshSession();
+  renderAccount();
+ }catch(error){accMessage(language==="ar"?"اسم المستخدم أو كلمة المرور غير صحيحة.":"Incorrect username or password.");}
+ finally{if(btn)btn.disabled=false;}
 }
 async function customerRegister(){
  const full_name=document.getElementById("regName").value.trim();
+ const username=document.getElementById("regUsername").value.trim().toLowerCase();
  const phone=document.getElementById("regPhone").value.trim();
- const address=document.getElementById("regAddress").value.trim();
- const email=document.getElementById("accEmail").value.trim();
+ const email=document.getElementById("regEmail").value.trim().toLowerCase();
  const password=document.getElementById("accPassword").value;
- if(!full_name||!phone||!address||!email||!password){accMessage(t("fillAll"));return}
+ if(!full_name||!username||!phone||!email||!password){accMessage(t("fillAll"));return}
+ if(!validCustomerUsername(username)){accMessage(language==="ar"?"اسم المستخدم يجب أن يكون من 3 إلى 24 حرفًا أو رقمًا، ويسمح بالنقطة والشرطة والشرطة السفلية.":"Username must be 3-24 characters and may contain letters, numbers, dots, hyphens or underscores.");return}
  if(password.length<6){accMessage(t("passMin"));return}
  const btn=document.getElementById("accSubmit");
  btn.disabled=true;
  accMessage(t("loading"));
- const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name,phone,address}}});
- btn.disabled=false;
- if(error){accMessage(error.message);return}
- if(data.session){
-  await refreshSession();
-  renderAccount();
- }else{
-  accTab="login";
-  renderAccount();
-  accMessage(t("confirmMail"));
+ try{
+  // نستخدم بريدًا داخليًا مشتقًا من اسم المستخدم للمصادقة، ونحفظ البريد الحقيقي في بيانات العميل.
+  const {data,error}=await db.auth.signUp({
+   email:usernameAuthEmail(username),
+   password,
+   options:{data:{username,full_name,phone,email}}
+  });
+  if(error)throw error;
+  if(data.session){
+   await refreshSession();
+   renderAccount();
+   accMessage(t("saved"));
+  }else{
+   accTab="login";
+   renderAccount();
+   accMessage(language==="ar"?"تم إنشاء الحساب. إذا لم يتم تسجيل الدخول تلقائيًا، عطّل Confirm email من إعدادات Supabase ثم سجّل الدخول.":"Account created. If you are not signed in automatically, disable Confirm email in Supabase Auth settings, then sign in.");
+  }
+ }catch(error){
+  console.error("Customer registration error:",error);
+  accMessage(language==="ar"?"تعذر إنشاء الحساب: "+(error.message||String(error)):"Could not create account: "+(error.message||String(error)));
+ }finally{
+  const currentButton=document.getElementById("accSubmit");
+  if(currentButton)currentButton.disabled=false;
  }
 }
 async function saveProfile(){
  if(!currentUser)return;
+ const button=document.querySelector('#accountContent button[onclick="saveProfile()"]');
+ if(button)button.disabled=true;
  const row={
   id:currentUser.id,
+  email:currentUser.user_metadata?.email||customerData?.email||"",
+  username:currentUser.user_metadata?.username||customerData?.username||"",
   full_name:document.getElementById("profName").value.trim(),
   phone:document.getElementById("profPhone").value.trim(),
   address:document.getElementById("profAddress").value.trim()
  };
- const {error}=await db.from("customers").upsert(row);
- if(error){accMessage(error.message);return}
- customerData=row;
- accMessage(t("saved"));
+ try{
+  const {data,error}=await db.from("customers").upsert(row,{onConflict:"id"}).select().single();
+  if(error)throw error;
+  customerData=data||row;
+  customerDataError="";
+  accMessage(t("saved"));
+ }catch(error){
+  console.error("Save customer profile error:",error);
+  customerDataError=error.message||String(error);
+  accMessage("لم يتم حفظ البيانات في قاعدة البيانات: "+customerDataError);
+ }finally{
+  if(button)button.disabled=false;
+ }
 }
 async function customerLogout(){
  await db.auth.signOut();
@@ -666,14 +662,31 @@ async function customerLogout(){
 }
 async function loadCustomer(){
  customerData=null;
+ customerDataError="";
  if(!currentUser)return;
- const {data}=await db.from("customers").select("*").eq("id",currentUser.id).maybeSingle();
- if(data){customerData=data;return}
- const m=currentUser.user_metadata||{};
- const row={id:currentUser.id,full_name:m.full_name||"",phone:m.phone||"",address:m.address||""};
- const r=await db.from("customers").upsert(row);
- if(r.error)console.error("Customer profile:",r.error);
- customerData=row;
+ const {data:existing,error:readError}=await db
+  .from("customers")
+  .select("*")
+  .eq("id",currentUser.id)
+  .maybeSingle();
+ if(readError)throw new Error("تعذر قراءة بيانات العميل من جدول customers: "+readError.message);
+
+ const metadata=currentUser.user_metadata||{};
+ const row={
+  id:currentUser.id,
+  email:metadata.email||existing?.email||"",
+  username:existing?.username||metadata.username||"",
+  full_name:existing?.full_name||metadata.full_name||metadata.name||"",
+  phone:existing?.phone||metadata.phone||"",
+  address:existing?.address||metadata.address||""
+ };
+ const {data:saved,error:saveError}=await db
+  .from("customers")
+  .upsert(row,{onConflict:"id"})
+  .select()
+  .single();
+ if(saveError)throw new Error("تعذر حفظ بيانات العميل في جدول customers: "+saveError.message);
+ customerData=saved||row;
 }
 async function loadMyOrders(){
  const host=document.getElementById("myOrders");
@@ -734,7 +747,7 @@ document.getElementById("merchantLogin").onclick=async()=>{
  showModal("adminModal");
 };
 
-/* تطبيق الجلسة الحالية سواء جاءت من Google أو البريد وكلمة المرور */
+/* تطبيق جلسة العميل أو التاجر الحالية */
 async function applySession(session){
  const previousUserId=currentUser?.id||null;
  currentUser=session?.user||null;
@@ -755,8 +768,11 @@ async function applySession(session){
     await loadCustomer();
    }catch(customerError){
     console.error("Load customer:",customerError);
+    customerDataError=customerError.message||String(customerError);
     customerData=customerData||{
      id:currentUser.id,
+     username:currentUser.user_metadata?.username||"",
+     email:currentUser.user_metadata?.email||"",
      full_name:currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"",
      phone:currentUser.user_metadata?.phone||"",
      address:currentUser.user_metadata?.address||""
@@ -767,6 +783,7 @@ async function applySession(session){
   }
  }else{
   customerData=null;
+  customerDataError="";
  }
 
  document.getElementById("loginBtn").classList.toggle("hidden",isAdmin);
