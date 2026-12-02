@@ -88,15 +88,8 @@ hr{border-color:var(--line)}
 .acc-tabs button{flex:1;padding:10px;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid var(--line);font-weight:700}
 .acc-tabs button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
 .msg{font-size:13px;margin:8px 0;color:var(--orange);font-weight:700}
-
-/* زر تسجيل الدخول بجوجل */
-.google-login{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font-weight:800}
-.google-login:hover{background:var(--bg);border-color:var(--orange)}
-.google-login:disabled{opacity:.55;cursor:not-allowed}
-.google-login svg{width:20px;height:20px;flex-shrink:0}
-.auth-divider{display:flex;align-items:center;gap:10px;margin:13px 0;color:var(--muted);font-size:12px}
-.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}
-
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;background:#fff!important;color:#222!important;border:1px solid #ddd!important}
+.google-btn svg{width:19px;height:19px;flex:0 0 19px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:175px}.container{padding:15px}.hero{padding:32px 20px}.nav{padding:10px}.logo{font-size:20px}.actions .btn{padding:8px 10px;font-size:12px}.image-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-main{height:260px}.aud{font-size:14px;padding:11px 4px}}
 </style>
@@ -318,11 +311,9 @@ function sizeList(p){return sizeRaw(p).map(s=>s.toLowerCase())}
 
 const translations={
  ar:{login:"دخول التاجر",cart:"السلة",categories:"تسوق حسب التصنيف",products:"أحدث المنتجات",search:"ابحث عن منتج أو ماركة...",add:"أضف للسلة",details:"التفاصيل",empty:"لا توجد منتجات مطابقة",added:"تمت إضافة المنتج للسلة",size:"المقاس",allSizes:"كل المقاسات",sizeFilter:"المقاس:",chooseSize:"اختر المقاس أولاً",
-  account:"حسابي",signin:"تسجيل الدخول",signup:"إنشاء حساب",email:"البريد الإلكتروني",password:"كلمة المرور",name:"الاسم",phone:"رقم الهاتف",address:"العنوان",save:"حفظ البيانات",logout:"تسجيل الخروج",myOrders:"طلباتي",noOrders:"لا توجد طلبات بعد",saved:"تم حفظ بياناتك",hello:"أهلاً",loading:"جاري التحميل...",fillAll:"من فضلك أكمل كل البيانات",passMin:"كلمة المرور 6 أحرف على الأقل",confirmMail:"تم إنشاء الحساب. افحص بريدك لتأكيد الحساب ثم سجّل الدخول.",adminNote:"أنت مسجل دخول كتاجر.",audTitle:"تسوق لـ",
-  googleSignIn:"المتابعة باستخدام Google",googleRedirecting:"جاري تحويلك إلى Google..."},
+  account:"حسابي",signin:"تسجيل الدخول",signup:"إنشاء حساب",email:"البريد الإلكتروني",password:"كلمة المرور",name:"الاسم",phone:"رقم الهاتف",address:"العنوان",save:"حفظ البيانات",logout:"تسجيل الخروج",myOrders:"طلباتي",noOrders:"لا توجد طلبات بعد",saved:"تم حفظ بياناتك",hello:"أهلاً",loading:"جاري التحميل...",fillAll:"من فضلك أكمل كل البيانات",passMin:"كلمة المرور 6 أحرف على الأقل",confirmMail:"تم إنشاء الحساب. افحص بريدك لتأكيد الحساب ثم سجّل الدخول.",adminNote:"أنت مسجل دخول كتاجر.",audTitle:"تسوق لـ"},
  en:{login:"Merchant Login",cart:"Cart",categories:"Shop by category",products:"Latest Products",search:"Search products or brands...",add:"Add to cart",details:"Details",empty:"No matching products",added:"Product added to cart",size:"Size",allSizes:"All sizes",sizeFilter:"Size:",chooseSize:"Please choose a size first",
-  account:"My account",signin:"Sign in",signup:"Create account",email:"Email",password:"Password",name:"Name",phone:"Phone",address:"Address",save:"Save details",logout:"Sign out",myOrders:"My orders",noOrders:"No orders yet",saved:"Your details were saved",hello:"Hello",loading:"Loading...",fillAll:"Please fill in all fields",passMin:"Password must be at least 6 characters",confirmMail:"Account created. Check your email to confirm, then sign in.",adminNote:"You are signed in as merchant.",audTitle:"Shop for",
-  googleSignIn:"Continue with Google",googleRedirecting:"Redirecting to Google..."}
+  account:"My account",signin:"Sign in",signup:"Create account",email:"Email",password:"Password",name:"Name",phone:"Phone",address:"Address",save:"Save details",logout:"Sign out",myOrders:"My orders",noOrders:"No orders yet",saved:"Your details were saved",hello:"Hello",loading:"Loading...",fillAll:"Please fill in all fields",passMin:"Password must be at least 6 characters",confirmMail:"Account created. Check your email to confirm, then sign in.",adminNote:"You are signed in as merchant.",audTitle:"Shop for"}
 };
 const t=k=>translations[language][k]||k;
 const money=v=>Number(v||0).toLocaleString(language==="ar"?"ar-EG":"en-US")+" EGP";
@@ -569,20 +560,52 @@ function renderAccount(){
  <div class="field"><label>${t("email")}</label><input id="accEmail" type="email" autocomplete="email"></div>
  <div class="field"><label>${t("password")}</label><input id="accPassword" type="password" autocomplete="${accTab==="login"?"current-password":"new-password"}"></div>
  <button class="btn" style="width:100%" id="accSubmit" onclick="${accTab==="login"?"customerLogin()":"customerRegister()"}">${accTab==="login"?t("signin"):t("signup")}</button>
- <div class="auth-divider"><span>${language==="ar"?"أو":"OR"}</span></div>
- <button class="google-login" type="button" id="googleSignInBtn" onclick="customerGoogleLogin()">
+ <div class="small" style="text-align:center;margin:12px 0 4px">${language==="ar"?"أو":"OR"}</div>
+ <button class="btn secondary google-btn" type="button" id="googleSignInBtn" onclick="customerGoogleLogin()">
+  ${googleButtonMarkup()}
+ </button>
+ <p class="msg" id="accMsg"></p>`;
+}
+function googleButtonMarkup(){
+ return `
   <svg viewBox="0 0 48 48" aria-hidden="true">
    <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z"/>
    <path fill="#34A853" d="M24 44c5.4 0 9.9-1.8 13.2-4.8l-6.5-5c-1.8 1.2-4 2-6.7 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.7 16.1 44 24 44z"/>
    <path fill="#FBBC05" d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1A20 20 0 0 0 4 24c0 3.2.8 6.3 2.1 9.2l6.7-5.2z"/>
    <path fill="#EA4335" d="M24 11.8c2.9 0 5.5 1 7.5 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.1 4 9.4 8.3 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z"/>
   </svg>
-  <span>${t("googleSignIn")}</span>
- </button>
- <p class="msg" id="accMsg"></p>`;
+  <span>${language==="ar"?"المتابعة باستخدام Google":"Continue with Google"}</span>`;
 }
+
 function switchAccTab(tab){accTab=tab;renderAccount()}
 function accMessage(text){const m=document.getElementById("accMsg");if(m)m.textContent=text||""}
+
+async function customerGoogleLogin(){
+ const button=document.getElementById("googleSignInBtn");
+ if(button){
+  button.disabled=true;
+  button.innerHTML=`<span>${language==="ar"?"جاري تحويلك إلى Google...":"Redirecting to Google..."}</span>`;
+ }
+ accMessage(language==="ar"?"جاري تحويلك إلى Google...":"Redirecting to Google...");
+
+ try{
+  const {error}=await db.auth.signInWithOAuth({
+   provider:"google",
+   options:{
+    redirectTo:window.location.origin,
+    queryParams:{prompt:"select_account"}
+   }
+  });
+  if(error)throw error;
+ }catch(error){
+  console.error("Google OAuth:",error);
+  if(button){
+   button.disabled=false;
+   button.innerHTML=googleButtonMarkup();
+  }
+  accMessage(error.message||(language==="ar"?"تعذر تسجيل الدخول باستخدام Google":"Google sign-in failed"));
+ }
+}
 
 document.getElementById("accountBtn").onclick=()=>{renderAccount();showModal("accountModal")};
 
@@ -599,44 +622,6 @@ async function customerLogin(){
  await refreshSession();
  renderAccount();
 }
-
-/* تسجيل دخول أو إنشاء حساب العميل باستخدام Google */
-async function customerGoogleLogin(){
- const btn=document.getElementById("googleSignInBtn");
- if(btn){
-  btn.disabled=true;
-  btn.innerHTML=`<span>${t("googleRedirecting")}</span>`;
- }
- accMessage(t("googleRedirecting"));
-
- try{
-  const {error}=await db.auth.signInWithOAuth({
-   provider:"google",
-   options:{
-    redirectTo:window.location.origin,
-    queryParams:{
-     prompt:"select_account"
-    }
-   }
-  });
-
-  if(error)throw error;
- }catch(error){
-  if(btn){
-   btn.disabled=false;
-   btn.innerHTML=`
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-     <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z"/>
-     <path fill="#34A853" d="M24 44c5.4 0 9.9-1.8 13.2-4.8l-6.5-5c-1.8 1.2-4 2-6.7 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.7 16.1 44 24 44z"/>
-     <path fill="#FBBC05" d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1A20 20 0 0 0 4 24c0 3.2.8 6.3 2.1 9.2l6.7-5.2z"/>
-     <path fill="#EA4335" d="M24 11.8c2.9 0 5.5 1 7.5 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.1 4 9.4 8.3 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z"/>
-    </svg>
-    <span>${t("googleSignIn")}</span>`;
-  }
-  accMessage(error.message||"تعذر تسجيل الدخول باستخدام Google");
- }
-}
-
 async function customerRegister(){
  const full_name=document.getElementById("regName").value.trim();
  const phone=document.getElementById("regPhone").value.trim();
@@ -749,18 +734,37 @@ document.getElementById("merchantLogin").onclick=async()=>{
  showModal("adminModal");
 };
 
-/* جلسة المستخدم */
-async function refreshSession(){
- const {data}=await db.auth.getSession();
- const prevId=currentUser?.id||null;
- currentUser=data.session?.user||null;
+/* تطبيق الجلسة الحالية سواء جاءت من Google أو البريد وكلمة المرور */
+async function applySession(session){
+ const previousUserId=currentUser?.id||null;
+ currentUser=session?.user||null;
  isAdmin=false;
 
  if(currentUser){
-  const {data:profile,error}=await db.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();
+  const {data:profile,error}=await db
+   .from("profiles")
+   .select("role")
+   .eq("id",currentUser.id)
+   .maybeSingle();
+
   if(error)console.error("Admin profile:",error);
   isAdmin=profile?.role==="admin";
-  if(!isAdmin)await loadCustomer();else customerData=null;
+
+  if(!isAdmin){
+   try{
+    await loadCustomer();
+   }catch(customerError){
+    console.error("Load customer:",customerError);
+    customerData=customerData||{
+     id:currentUser.id,
+     full_name:currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"",
+     phone:currentUser.user_metadata?.phone||"",
+     address:currentUser.user_metadata?.address||""
+    };
+   }
+  }else{
+   customerData=null;
+  }
  }else{
   customerData=null;
  }
@@ -769,13 +773,26 @@ async function refreshSession(){
  document.getElementById("adminBtn").classList.toggle("hidden",!isAdmin);
  updateAccountButton();
 
- if((currentUser?.id||null)!==prevId&&document.getElementById("accountModal").classList.contains("show"))renderAccount();
+ if((currentUser?.id||null)!==previousUserId&&document.getElementById("accountModal").classList.contains("show")){
+  renderAccount();
+ }
 }
 
-/* مراقبة تغيّر الجلسة */
+/* قراءة الجلسة عند بداية تحميل الموقع أو عند طلب تحديثها يدويًا */
+async function refreshSession(){
+ const {data,error}=await db.auth.getSession();
+ if(error){
+  console.error("Get session:",error);
+  await applySession(null);
+  return;
+ }
+ await applySession(data.session);
+}
+
+/* لا نستدعي getSession أو طلبات Supabase مباشرة داخل callback الخاص بالمصادقة */
 db.auth.onAuthStateChange((event,session)=>{
- setTimeout(async()=>{
-  await refreshSession();
+ setTimeout(()=>{
+  void applySession(session);
  },0);
 });
 
