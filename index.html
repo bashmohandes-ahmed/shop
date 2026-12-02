@@ -190,7 +190,7 @@ hr{border-color:var(--line)}
    <h3>إضافة / تعديل منتج</h3>
    <input type="hidden" id="editProductId">
 
-   <div class="field"><label>الفئة (رجال / سيدات / أطفال)</label>
+   <div class="field" id="audienceField"><label>الفئة (رجال / سيدات / أطفال)</label>
     <select id="pAudience">
      <option value="رجال">رجال</option>
      <option value="سيدات">سيدات</option>
@@ -378,14 +378,14 @@ function renderCategories(){
  renderSizeFilter();
 }
 function categoryEn(c){
- return {"سويت شيرت":"Sweatshirts","تيشرت":"T-shirt","بنطلون":"Pants","قميص":"Shirt","شورت":"Shorts","شنطة":"Bags","أحذية":"Shoes","جاكيت":"Jackets","أخرى":"Other"}[c]||c;
+ return {"سويت شيرت":"Sweatshirts","تيشرت":"T-shirt","بنطلون":"Jeans","قميص":"Shirt","شورت":"Shorts","شنطة":"Bags","أحذية":"Shoes","جاكيت":"Jackets","أخرى":"Other"}[c]||c;
 }
 function productName(p){return language==="en"?(p.name_en||p.name):p.name}
 
 function renderProducts(){
  const term=document.getElementById("searchInput").value.trim().toLowerCase();
  const filtered=products.filter(p=>
-  (currentAudience==="الكل"||p.audience===currentAudience)&&
+  (currentAudience==="الكل"||p.audience==="الكل"||p.audience===currentAudience)&&
   (currentCategory==="الكل"||p.category===currentCategory)&&
   (!currentSize||sizeList(p).includes(currentSize))&&
   (`${p.name} ${p.brand||""} ${p.category||""}`).toLowerCase().includes(term)
@@ -790,9 +790,15 @@ async function uploadProductImage(file){
 }
 
 /* مقاسات لوحة التاجر (حسب الفئة والتصنيف) */
+function updateAudienceField(){
+ const isShoes=document.getElementById("pCategory").value==="أحذية";
+ document.getElementById("audienceField").classList.toggle("hidden",isShoes);
+}
 function renderAdminSizeChips(){
  const host=document.getElementById("pSizeChips");
- const list=sizesFor(document.getElementById("pAudience").value,document.getElementById("pCategory").value);
+ const category=document.getElementById("pCategory").value;
+ const audience=category==="أحذية"?"الكل":document.getElementById("pAudience").value;
+ const list=sizesFor(audience,category);
  const lower=list.map(s=>s.toLowerCase());
  adminSizes=adminSizes.filter(s=>lower.includes(s.toLowerCase()));
  host.innerHTML=list.length?list.map(s=>`<button type="button" class="chip ${adminSizes.some(a=>a.toLowerCase()===s.toLowerCase())?"active":""}" data-size="${esc(s)}">${esc(s)}</button>`).join(""):'<span class="small">هذا التصنيف ليس له مقاسات جاهزة، اكتب المقاس بالأسفل لو احتجت.</span>';
@@ -806,7 +812,10 @@ document.getElementById("pSizeChips").addEventListener("click",e=>{
  b.classList.toggle("active",i<0);
 });
 document.getElementById("pAudience").addEventListener("change",renderAdminSizeChips);
-document.getElementById("pCategory").addEventListener("change",renderAdminSizeChips);
+document.getElementById("pCategory").addEventListener("change",()=>{
+ updateAudienceField();
+ renderAdminSizeChips();
+});
 
 /* إدارة المنتجات */
 function renderAdminProducts(){
@@ -825,6 +834,7 @@ function clearProductForm(){
  ["editProductId","pName","pBrand","pPrice","pOldPrice","pImage","pDescription","pSize"].forEach(id=>document.getElementById(id).value="");
  document.getElementById("pAudience").value="رجال";
  document.getElementById("pCategory").value="سويت شيرت";
+ updateAudienceField();
  adminSizes=[];
  renderAdminSizeChips();
  clearProductImages();
@@ -834,15 +844,16 @@ function editProduct(id){
  if(!p)return;
  clearProductImages();
  document.getElementById("editProductId").value=p.id;
- document.getElementById("pAudience").value=p.audience||"رجال";
  document.getElementById("pCategory").value=p.category||"أخرى";
+ document.getElementById("pAudience").value=["رجال","سيدات","أطفال"].includes(p.audience)?p.audience:"رجال";
+ updateAudienceField();
  document.getElementById("pName").value=p.name||"";
  document.getElementById("pBrand").value=p.brand||"";
  document.getElementById("pPrice").value=p.price||"";
  document.getElementById("pOldPrice").value=p.old_price||"";
  document.getElementById("pImage").value="";
  document.getElementById("pDescription").value=p.description||"";
- const available=sizesFor(p.audience||"رجال",p.category||"أخرى").map(s=>s.toLowerCase());
+ const available=sizesFor(p.category==="أحذية"?"الكل":(p.audience||"رجال"),p.category||"أخرى").map(s=>s.toLowerCase());
  const saved=sizeRaw(p);
  adminSizes=saved.filter(s=>available.includes(s.toLowerCase()));
  document.getElementById("pSize").value=saved.filter(s=>!available.includes(s.toLowerCase())).join(", ");
@@ -881,11 +892,12 @@ document.getElementById("saveProductBtn").onclick=async()=>{
   const allSizes=[];
   [...adminSizes,...extraSizes].forEach(s=>{if(!allSizes.some(a=>a.toLowerCase()===s.toLowerCase()))allSizes.push(s)});
 
+  const category=document.getElementById("pCategory").value;
   const payload={
-   audience:document.getElementById("pAudience").value,
+   audience:category==="أحذية"?"الكل":document.getElementById("pAudience").value,
    name,
    brand:document.getElementById("pBrand").value.trim(),
-   category:document.getElementById("pCategory").value,
+   category,
    price,
    old_price:Number(document.getElementById("pOldPrice").value)||null,
    size:allSizes.join(",")||null,
@@ -1022,6 +1034,7 @@ if(localStorage.getItem("bp_dark")==="1")document.body.classList.add("dark");
 /* بدء الموقع */
 (async function init(){
  saveCart();
+ updateAudienceField();
  renderAdminSizeChips();
  applyLanguage();
  await loadProducts();
